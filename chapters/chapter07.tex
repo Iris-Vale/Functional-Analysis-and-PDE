@@ -1,0 +1,531 @@
+\NoteChapter{6}{Chapter7 Hille-Yosida定理}
+\NoteSection{1}{极大单调算子}
+
+\begin{definition}
+    设$H$是Hilbert空间，
+    线性算子$A: D(A) \to H$称为是单调的，
+    如果它满足
+    \[
+    (Ax-Ay , x-y) \ge 0, \quad  \forall x , y \in D(A)
+    \]
+
+    如果一个单调算子是极大的（即：
+    在函数图像集的意义上，
+    不存在真包含它的单调算子），
+    就称它为极大单调算子.
+\end{definition}
+
+\begin{remarkbox}
+    \textbf{Remark}：
+    该定义可类比一元实函数单调的定义.
+    利用$A$的线性，
+    记$v = x-y$，
+    则单调的条件可以等价地改写为$(Av , v) \ge 0$.
+\end{remarkbox}
+
+\begin{theorem}[Minty定理]
+    设$H$是Hilbert空间，
+    $A$是单调算子.
+    $A$是极大单调算子当且仅当$R(I+A) = H$.
+\end{theorem}
+
+\begin{proof}
+    记$A$的图像
+    \[
+        G(A)=\{(x,Ax):x\in D(A)\}.
+    \]
+    首先注意，
+    极大性可以等价地表述为：
+    若存在$(x,y)\in H\times H$
+    满足
+    \begin{equation*}
+        (y-Av,x-v)\geq 0,
+        \quad \forall v\in D(A) ~~~ (*)
+    \end{equation*}
+    则必有$x\in D(A)$且$y=Ax$.
+    事实上，上述条件说明
+    $G(A)\cup\{(x,y)\}$仍然是单调图像集，因此由极大性可得
+    $(x,y)\in G(A)$.
+
+    \medskip
+
+    (1)~“$\Leftarrow$”：
+    假设$R(I+A)=H$.
+    为证明$A$是极大单调算子，设$(x,y)\in H\times H$满足条件(*)
+    .
+    由于$x+y\in H=R(I+A)$，存在$v \in D(A)$使得
+    \[
+        x+y=v+Av
+    \]
+    代入(*)式，发现
+    \[
+    -\|x-v\|^2 \ge 0
+    \]
+    所以$x=v$，进而$y=Av=Ax$.
+    这说明任何与$G(A)$保持单调的点都已经属于$G(A)$，
+    故$A$是极大单调算子.
+
+    \medskip
+
+    (2)~“$\Rightarrow$”：
+    设$A$是极大单调算子.
+    我们先证明$G(A)$是闭集.
+    考虑$G(A)$中的收敛序列
+    $(x_n , A x_n) \to (x,y)$.
+    易见
+    \[
+        (y-Av,x-v)\geq 0,
+        \qquad \forall v\in D(A).
+    \]
+    根据$A$的极大性，有$x\in D(A)$且$y=Ax$，
+    因此$G(A)$是闭集.
+
+    令$M=R(I+A)$.
+    下面证明$M$是闭子空间.
+    设$M$中柯西列$z_n$，
+    $z_n$在$H$中收敛到$z$.
+    设$z_n = x_n + Ax_n$.
+    对任意$m,n$，有
+    \begin{align*}
+        \|z_n-z_m\|^2
+        &=
+        \|(x_n-x_m)+(Ax_n-Ax_m)\|^2\\
+        &=
+        \|x_n-x_m\|^2
+        +2(Ax_n-Ax_m,x_n-x_m)
+        +\|Ax_n-Ax_m\|^2\\
+        &\geq
+        \|x_n-x_m\|^2+\|Ax_n-Ax_m\|^2.
+    \end{align*}
+    因此$\{x_n\}$和$\{Ax_n\}$都是柯西列.
+    由$H$的完备性，存在$x,y\in H$使得
+    $x_n\to x, Ax_n\to y$.
+    因为$G(A)$是闭的，所以$x\in D(A)$且$y=Ax$.
+    又由$z_n\to z$，可知
+    \[
+        z=x+y=x+Ax\in M.
+    \]
+    故$M$是闭子空间.
+
+    我们现在用反证法证明$M = H$.
+    假设$M\neq H$.
+    由于$M$是$H$的闭子空间，可以取非零元素
+    $w \in M^\perp$.
+    对任意$v\in D(A)$，
+    有
+    \[
+        (w,v+Av)=0
+    \]
+    于是
+    \begin{align*}
+        (w-Av,w-v)
+        =
+        \|w\|^2-(w,v)-(Av,w)+(Av,v)
+        =
+        \|w\|^2+(Av,v)
+        \ge 0
+    \end{align*}
+    这说明点$(w,w)$与$G(A)$保持单调.
+    由$A$的极大性，必有
+    $w \in D(A),~ Aw=w$，
+    从而
+    $2w \in M$.
+    另一方面，$w \in M^\perp$，故
+    \[
+        0=(w,2w)=2\| w \|^2,
+    \]
+    这与$w \ne 0$矛盾.
+    因此$M=H$.
+\end{proof}
+
+\begin{remarkbox}
+    \textbf{Remark}：
+    本章要研究是演化问题$\dfrac{\mathrm{d} u}{\mathrm{d} t} + A u = 0$.
+    设初值$u(0) = u_0$.
+    算子$A$有单调性，
+    意味着$\dfrac{1}{2} \dfrac{\mathrm{d}}{\mathrm{d} t} \left\| u \right\|^2 = (\dot u , u) = (-Au, u) \le 0$.
+    其中，$\dfrac{1}{2} \left\| u \right\|^2$可视为系统的能量.
+    因此，$A$的单调保证系统的能量不增$\vphantom{\dfrac{1}{2}}$.
+\end{remarkbox}
+
+\begin{proposition}
+    设$A$是极大单调算子，
+    则：
+
+    (1)~$D(A)$在$H$中稠密；
+
+    (2)~$A$是闭算子；
+
+    (3)~对任意的$\lambda > 0$，
+    $I+\lambda A$是$D(A) \to H$的双射，
+    $(I + \lambda A)^{-1}$是有界线性算子，
+    $\| (I + \lambda A)^{-1} \|_{\mathcal{L}(H)} \le 1$.
+\end{proposition}
+
+\NoteSection{2}{预解式与Yosida近似}
+
+我们考虑用欧拉法求解发展方程：
+\begin{equation*}
+    \begin{cases}
+        \dfrac{\mathrm{d} u}{\mathrm{d} t} + A u = 0,\quad t \in [0,+\infty) \\
+        u(0) = u_0
+    \end{cases}
+\end{equation*}
+
+若采用隐式欧拉法，
+将导数写成差分形式，
+$\lambda$为步长：
+\begin{equation*}
+    \dfrac{u(t_{n+1})-u(t_n)}{\lambda} + A u(t_{n+1}) = 0
+\end{equation*}
+
+整理成递推式：
+\begin{equation*}
+    u(t_{n+1}) = (I + \lambda A)^{-1} u(t_n) = J_{\lambda} u(t_n)
+\end{equation*}
+
+\begin{definition}[预解式]
+    设$A$是极大单调算子，
+    对任意的$\lambda > 0$，
+    记$J_{\lambda} = (I + \lambda A)^{-1}$，
+    称$J_{\lambda}$为$A$的预解式.
+    记$A_{\lambda} = \dfrac{1}{\lambda}(I - J_{\lambda})$，
+    称$A_{\lambda}$为$A$的Yosida近似（或称Yosida正则化）.
+\end{definition}
+
+若采用显式欧拉法，
+将导数写成差分形式：
+\begin{equation*}
+    \dfrac{u(t_{n+1})-u(t_n)}{\lambda} + A u(t_n) = 0
+\end{equation*}
+
+整理成递推形式：
+\begin{equation*}
+    u(t_{n+1}) = (I  - \lambda A) u(t_n)
+\end{equation*}
+
+假如我们以$A_{\lambda}$代替$A$，
+并写出显式欧拉法的递推式，
+将其与原问题的隐式欧拉法的递推式进行比较.
+这两个问题等价，
+当且仅当：
+\begin{equation*}
+    I - \lambda A_{\lambda} = A
+\end{equation*}
+
+即：
+\begin{equation*}
+    A_{\lambda} = \dfrac{1}{\lambda}(I - J_{\lambda})
+\end{equation*}
+
+\begin{definition}[Yosida近似]
+    设$A$是极大单调算子，
+    对任意的$\lambda > 0$，
+    记$A_{\lambda} = \dfrac{1}{\lambda}(I - J_{\lambda})$，
+    称$A_{\lambda}$为$A$的Yosida近似（或称Yosida正则化）.
+\end{definition}
+
+
+在数值计算上，
+隐式欧拉法是无条件稳定的（$J_{\lambda}$的范数不超过$1$），
+但是计算量较大（因为每次迭代都要求解逆矩阵）.
+当我们用Yosida近似$A_{\lambda}$来代替$A$时，
+可以用显式欧拉法表达出与原来的隐式欧拉法等价的迭代公式.
+预解式与Yosida近似有如下重要性质，
+可以看出与数值计算上的联系：
+
+\begin{proposition}
+    设$A$是极大单调算子，
+    则：
+
+    (1)~$A_{\lambda} v = A (J_{\lambda} v) = J_{\lambda} (Av)$
+    
+    \smallskip
+
+    (2)~$|A_{\lambda} v| \le |A v|$
+
+    \smallskip
+
+    (3)~$\lim\limits_{\lambda \to 0} J_{\lambda} v = v$
+
+    \smallskip
+
+    (4)~$\lim\limits_{\lambda \to 0} A_{\lambda} v = A v$
+
+    \smallskip
+
+    (5)~$(A_{\lambda} v , v) \ge 0 $
+
+    \smallskip
+
+    (6)~$|A_{\lambda} v| \le  \dfrac{1}{\lambda}|v|$
+\end{proposition}
+
+\begin{proof}
+    多数结论可以通过简单的计算得到.
+    证明(3)需注意，
+    当$v \in D(A)$时，
+    $|v - J_{\lambda} v| = |\lambda A_{\lambda} v| \le |A v| \to 0$.
+    但也有可能$v \notin  A$，
+    此时需要利用$D(A)$在$H$中稠密的性质（因为$A$是极大单调算子）.
+    接下来我们证明(5)：
+
+    \smallskip
+
+    (5)~
+    \begin{equation*}
+        (A_{\lambda} v, v)
+        = (A_{\lambda} v, v - J_{\lambda} v) + (A_{\lambda} v, J_{\lambda} v)
+        = \lambda |A_{\lambda} v|^2 + (A J_{\lambda} v , J_{\lambda} v)
+    \end{equation*}
+
+    由$A$的单调性，
+    可知$(A_{\lambda} v, v) \ge 0$.
+\end{proof}
+
+
+
+\NoteSection{3}{演化问题$\dfrac{\mathrm{d} u}{\mathrm{d} t} + A u = 0$解的存在唯一性}
+
+基本思路：以$A_{\lambda}$代替$A$,
+通过取极限$\lambda \to 0$来得到原问题的解.
+
+\begin{theorem}[Hille-Yosida定理]
+    设$A$是极大单调算子，
+    则对任给的$u_0 \in D(A)$，
+    存在唯一的函数$u \in C^1([0,\infty);H) \cap C([0,+\infty); D(A))$，
+    满足
+    \[
+    \begin{cases}
+        \dfrac{\mathrm{d} u}{\mathrm{d} t} + A u = 0,\quad t \in [0,+\infty) \\
+        u(0) = u_0
+    \end{cases}
+    \]
+
+    且$\left\| u(t) \right\| \le \left\| u_0 \right\|$，
+    $\left\| \dfrac{\mathrm{d} u(t)}{\mathrm{d} t} \right\| = \left\| Au(t) \right\| \le \left\| A u_0 \right\|$.
+\end{theorem}
+
+\begin{proof}
+    ~
+
+    (i)~唯一性：
+    设$u_1, u_2$是两个解，
+    则$\overline{u} = u_1 - u_2$满足
+    \[
+    \begin{cases}
+        \dfrac{\mathrm{d} \overline{u}}{\mathrm{d} t} + A \overline{u} = 0, & t \in [0,+\infty) \\
+        \overline{u}(0) = 0
+    \end{cases}
+    \]
+    
+    但由于发展方程解的能量耗散性，
+    该问题的唯一解是$\overline{u} = 0$，
+    即$u_1 = u_2$.
+
+    \medskip
+
+    (ii)~按照基本思路，
+    我们先考虑用$A_{\lambda}$代替$A$的近似问题：
+    \[
+    \begin{cases}
+        \dfrac{\mathrm{d} u_{\lambda}}{\mathrm{d} t  } + A_{\lambda} u_{\lambda} = 0, & t \in [0,+\infty) \\
+        u_{\lambda}(0) = u_0
+    \end{cases}
+    \]
+
+    此时我们容易得到以下两个估计式：
+    \begin{equation*}
+        \left\| u_{\lambda}(t) \right\| \le \left\| u_0 \right\|
+        ,\quad
+        \left\| \dfrac{\mathrm{d} u_{\lambda}(t)}{\mathrm{d} t} \right\| = \left\| A_{\lambda} u_{\lambda}(t) \right\| \le \left\| A u_0 \right\|
+    \end{equation*}
+
+    这里利用了$\left\| u_{\lambda} (t) \right\|$是单调不增的.
+    同时，因为$A_{\lambda}$连续，
+    我们还发现：
+    \begin{equation*}
+        \dfrac{\mathrm{d}}{\mathrm{d} t} \left( \dfrac{\mathrm{d} u_{\lambda}(t)}{\mathrm{d} t} \right) = - \dfrac{\mathrm{d}}{\mathrm{d} t} (A_{\lambda} u_{\lambda}(t)) = - A_{\lambda} \dfrac{\mathrm{d} u_{\lambda}(t)}{\mathrm{d} t}
+    \end{equation*}
+
+    也就是说$\dfrac{\mathrm{d} u_{\lambda}(t)}{\mathrm{d} t}$也是方程的一个解.
+    自然，$\dfrac{\mathrm{d}^k u_{\lambda}(t)}{\mathrm{d} t^k}$也都是方程的解，
+    并且取范数后都是单调不增的$\vphantom{\dfrac{1}{1}}$.
+
+    \medskip
+
+    (iii)~接下来证明：
+    当$\lambda \to 0$时，
+    $u_{\lambda} (t)$在$[0,+\infty)$上内闭一致收敛.
+    设极限函数为$u(t)$.
+
+    我们去证明$u_{\lambda}$在闭区间$[0,T]$上是按范数（一致）收敛的柯西列.
+    对任意的$\lambda , \mu > 0$，
+    有：
+    \begin{equation*}
+        \dfrac{1}{2} \dfrac{\mathrm{d} u_{\lambda}}{\mathrm{d} t}
+        - \dfrac{\mathrm{d} u_{\mu}}{\mathrm{d} t}
+        + A_{\lambda} u_{\lambda} - A_{\mu} u_{\mu} = 0
+    \end{equation*}
+
+    为了估计$\left\| u_{\lambda} - u_{\mu} \right\|$，
+    构造能量泛函并代入方程计算：
+    \begin{equation*}
+         \dfrac{1}{2}  \dfrac{\mathrm{d}}{\mathrm{d} t} \left\| u_{\lambda} - u_{\mu} \right\|^2
+        = \left(  \dfrac{\mathrm{d} (u_{\lambda} -  u_{\mu})}{\mathrm{d} t} , u_{\lambda} - u_{\mu} \right)
+        = \left(  A_{\lambda} u_{\lambda} - A_{\mu} u_{\mu} , u_{\lambda} - u_{\mu} \right)
+    \end{equation*}
+
+    仿照命题7.2.3的证明，
+    利用$J_{\lambda}$做微扰，
+    就能从右式给出估计：
+    \begin{equation*}
+         \dfrac{1}{2}  \dfrac{\mathrm{d}}{\mathrm{d} t} \left\| u_{\lambda} - u_{\mu} \right\|^2  \le 2(\lambda + \mu) \left\|  A u_0 \right\|^2
+    \end{equation*}
+
+    不等式两侧积分：
+    \begin{equation*}
+         \dfrac{1}{2} \left\| u_{\lambda} - u_{\mu} \right\|^2  \le 2(\lambda + \mu) t \left\|  A u_0 \right\|^2
+    \end{equation*}
+
+    对于$t \in [0,T]$，
+    当$\lambda , \mu \to 0$时，
+    $\dfrac{1}{2} \left\| u_{\lambda} - u_{\mu} \right\|^2  \le 2(\lambda + \mu) t \left\|  A u_0 \right\|^2 \to 0$.
+    这就说明$u_{\lambda}$在$[0,T]$上一致收敛.
+
+    \medskip
+
+    (iv)~假设$u_0 \in D(A)$，
+    且$A u_0 \in D(A)$（即$u_0 \in D(A^2)$）.$\vphantom{\dfrac{1}{1}}$
+    接下来证明：
+    当$\lambda \to 0$时，
+    $\dfrac{\mathrm{d} u_{\lambda} (t)}{\mathrm{d} t}$在$[0,+\infty)$上内闭一致收敛.
+    证明过程与(iii)完全类似，
+    只不过将$A_{\lambda}$换成了$A_{\lambda} A_{\lambda}$$\vphantom{\dfrac{1}{1}}$.
+    此时，
+    $u_{\lambda}$的一致收敛性表明$\dfrac{\mathrm{d} u_{\lambda}(t)}{\mathrm{d} t}$一致收敛于$\dfrac{\mathrm{d} u(t)}{\mathrm{d} t}$.
+
+    \medskip
+
+    (v)~仍然假设$u_0 \in D(A^2)$.
+    接下来证明$u(t)$是原问题的解（也就是唯一解）.
+    近似问题的方程可以改写成：
+    \begin{equation*}
+        \dfrac{\mathrm{d} u_{\lambda} (t)}{\mathrm{d} t } +
+        A (J_{\lambda} u_{\lambda}(t)) = 0
+    \end{equation*}
+
+    注意当$\lambda \to 0$时，
+    $J_{\lambda} u_{\lambda}(t) \to u(t)$.
+    另外，
+    因为$A$是极大单调算子，
+    所以$A$是闭算子，
+    $A J_{\lambda} u_{\lambda}(t) \to A u(t)$.
+    因此，
+    对上述方程两边取极限，
+    就得到：
+    \begin{equation*}
+        \dfrac{\mathrm{d} u(t)}{\mathrm{d} t}
+        + A u(t) = 0
+    \end{equation*}
+
+    定理中的估计式也自然得到满足.
+    因此，$u(t)$就是原问题的解.
+
+    \medskip
+
+    (vi)~最后，
+    我们要证明$u_0 \notin D(A^2)$的情形.
+    我们已经知道$D(A)$在$H$中稠密.
+    在命题7.2.3的证明中，我们也曾利用过稠密性来解决问题.
+    不过现在我们还需要$D(A^2)$在$D(A)$中稠密.
+    这一点不难说明：
+    对于任意的$u_0 \in H$，
+    记$\overline{u_0} = J_{\lambda} u_0$，
+    并让$\lambda$充分小.
+    此时容易证明$\overline{u_0} \in D(A^2)$.
+    而且$\overline{u_0}$与$u_0$充分接近.
+
+    现在我们可以开始证明$(vi)$.
+    对于任给的$u_0 \in D(A)$，
+    可以选取$D(A^2)$中的序列$\{ u_{0n} \}$，
+    使得$ u_{0n} \to u_0$，$Au_{0n} \to A u_0$.
+
+    若以$u_{0n}$代替$u_0$作为问题的初值，
+    根据$(v)$，
+    问题有唯一解，
+    记为$u_n(t)$.
+    对任意的$t \ge 0$，
+    我们有：
+    \begin{equation*}
+        \left\| u_{n}(t) - u_{m}(t) \right\|
+        \le \left\| u_{0n}(t) - u_{0m}(t) \right\| \to 0
+    \end{equation*}
+
+    以及：
+    \begin{equation*}
+        \left\| \dfrac{\mathrm{d}}{\mathrm{d} t} u_{n}(t) - \dfrac{\mathrm{d}}{\mathrm{d} t} u_{m}(t) \right\|
+        \le \left\| A u_{0n}(t) - A u_{0m}(t) \right\| \to 0
+    \end{equation*}
+
+    对$n$取极限时，
+    以$u_{0n}$为初值的问题就回归了原先以$u_{0}$为初值的问题$\vphantom{\dfrac{1}{1}}$.
+    因此$u_n(t) \to u(t)$，
+    $\dfrac{\mathrm{d} u_n(t)}{\mathrm{d} t} \to \dfrac{\mathrm{d} u(t)}{\mathrm{d} t}$.
+    并且发现$u(t)$是原问题的解.
+\end{proof}
+
+\medskip
+
+借助Hille-Yosida定理，
+我们还能引入压缩半群的数学结构.
+考虑时间演化算子$S_A(t)$.
+它将算子$A$所定义的演化问题中，
+将系统的初值$u_0$映射为$t$时刻的状态$u(t)$.
+$S_A(t)$的自然定义域是$D(A)$，
+但因为$D(A)$在$H$中稠密，
+$S_A(t)$存在$H$上的连续延拓，
+仍以$S_A(t)$来记.
+这一延拓使得对于$u_0 \notin D(A)$，
+也定义了演化问题的“解”$u(t) = S_A(t) u_0$.
+这个$u(t)$并非原问题的解，
+但可以看成是某种“广义的解”（弱解）.
+
+$S_A(t)$首先是$H$上的有界线性算子，
+而且$\left\| S_A(t) \right\| \le 1$.
+另外，$S_A(t)$具有半群的性质，
+即：
+
+\begin{equation*}
+    \begin{cases}
+        S_A(t_1 + t_2) = S_A(t_1) \circ S_A(t_2) \\
+        S_A(0) = I
+    \end{cases}
+\end{equation*}
+
+其中$t$是一个连续参数，
+使得该半群具有连续性质：
+\begin{equation*}
+    \lim\limits_{t \to 0} |S_A(t) u_0 - u_0| = 0
+\end{equation*}
+
+具有上述三种性质的半群称为连续压缩半群.
+这里的$S_A(t)$就是一个连续压缩半群.
+反过来，
+任给一个连续压缩半群$S(t)$，
+总存在唯一的极大单调算子$A$，
+使得$S_A(t) = S(t)$.
+这表明极大单调算子与连续压缩半群可以一一对应，
+也表明由微分方程给出的问题表述与压缩半群所给出的代数表述是等价的.
+
+\medskip
+
+\begin{theorem}[解的正则性]
+    若$u_0 \in D(A^k)$，
+    则演化问题的解$u$满足$u \in C^{k-j} ([0,+\infty); D(A^j))$.
+\end{theorem}
+
+
+\NoteSection{4}{$A$是自伴算子的情形}
+
+

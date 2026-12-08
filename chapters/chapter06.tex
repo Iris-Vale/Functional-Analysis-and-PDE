@@ -1,4 +1,4 @@
-\NoteChapter{5}{Chapter 6 紧算子与谱分解定理}
+\NoteChapter{5}{Chapter6 紧算子与谱分解定理}
 \NoteSection{1}{基本知识}
 
 
@@ -377,8 +377,27 @@
 
 \NoteSection{4}{紧自伴算子的谱分解定理}
 
+\begin{proposition}
+    设$T \in \mathcal{L}(H)$是自伴算子.
+    设：
+    \[
+    m = \inf_{\| u \| = 1} (Tu, u) ,\qquad
+    M = \sup_{\| u \| = 1} (Tu, u)
+    \]
+
+    则$\sigma (T) \subset [m , M]$,
+    $m , M \in \sigma (T)$.
+    并且$\| T \| = \max \{ |m| , |M| \}$.
+\end{proposition}
+
+\begin{corollary}
+    设$T \in \mathcal{L}(H)$是自伴算子，
+    $\sigma (T) = \{ 0 \}$，
+    则$T = 0$.
+\end{corollary}
+
 \begin{theorem}[谱分解定理]
-    若$T$是自伴
+    设$H$是可分Hilbert空间，
+    $T$是$H$上的紧自伴算子，
+    则$T$的一些特征向量构成$H$的一组Hilbert基.
 \end{theorem}
-
-

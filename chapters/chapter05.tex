@@ -1,4 +1,4 @@
-\NoteChapter{4}{Chapter 5 Hilbert空间}
+\NoteChapter{4}{Chapter5 Hilbert空间}
 \NoteSection{1}{Hilbert空间的基本性质}
 
 
@@ -451,6 +451,56 @@ Lax-Milgram定理讨论是同一个优化问题，
 此时，必然有$g_{\varphi} \in K$，
 $g_{\varphi}$到$K$的距离为零，
 因此投影点$u = P_{K} (g_{\varphi}) = g_{\varphi}$就是其本身.
+
+
+\NoteSection{4}{Hilbert空间的标准正交基}
+
+\begin{theorem}
+    设$\{e_n\}$是Hilbert空间$H$的一个标准正交列.
+    则下列叙述是等价的：
+
+    \smallskip
+
+    (1)~$\{ e_n \}$是完全的，即$\{e_n\}^{\perp} = \{ 0 \}$.
+
+    (2)~对任意的$x \in H$，
+    $x = \sum_{k=1}^\infty (x, e_k , e_k) e_k$.
+
+    (3)~$\{ e_n \}$是$H$的一个标准正交基，即$\{e_n\}$张成的子空间在$H$中稠密.
+
+    (4)~$\{e_n\}$是完备的，即Parseval等式成立.
+\end{theorem}
+
+\begin{theorem}
+    可分Hilbert空间必有标准正交基.
+\end{theorem}
+
+\begin{proof}
+    设$\{ v_n \}$是$H$的可数稠密子集.
+    记$F_k = \mathrm{span} \{ v_1 , v_2, \cdots , v_k \}$.
+    则$F_k$是单调递增的有限维子空间列，
+    且$\bigcup_{k=1}^{\infty} F_k$在$H$中稠密.
+    以递归的方法构造$F_k$的标准正交基：
+
+    (i)~选取$e_1 \in F_1$.
+
+    (ii)~假设已经为$F_k$选择了标准正交基$\{e_{n_k}\}$，
+    若$F_{k+1} = F_{k}$，
+    则$F_{k+1}$自然已经有了标准正交基；
+    否则，为$\{e_{n_k}\}$添加一个$F_{k+1}$中与之正交的单位向量，
+    扩充成$F_{k+1}$的一组标准正交基$\{ e_{n_{k+1}}\}$.
+
+    让$k \to \infty$，
+    我们就获得了$H$的一组标准正交基.
+\end{proof}
+
+\begin{remarkbox}
+    \textbf{Remark}:
+    可分的Hilbert空间必与$\ell^2$线性同构且等距同构.
+    不过，
+    我们并不是把所有的可分Hilbert空间都当成$\ell^2$处理，
+    因为不是所有的线性变换都适合在标准正交基下表示.
+\end{remarkbox}
 
 
 
