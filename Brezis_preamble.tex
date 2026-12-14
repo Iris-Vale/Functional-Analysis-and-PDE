@@ -51,7 +51,7 @@
 \fancyhf{}
 \fancyhead[LE,RO]{\small\thepage}
 \fancyhead[LO]{\small\nouppercase{\rightmark}}
-\fancyhead[RE]{\small 泛函分析笔记}
+\fancyhead[RE]{\small 泛函分析与偏微分方程}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\chaptermark}[1]{\markboth{#1}{}}
 \renewcommand{\sectionmark}[1]{\markright{#1}}
@@ -72,6 +72,7 @@
   \setcounter{section}{0}%
   \chapter*{#2}%
   \addcontentsline{toc}{chapter}{#2}%
+  \chaptermark{#2}%
 }
 \newcommand{\NoteSection}[2]{%
   \setcounter{section}{\numexpr#1-1\relax}%
@@ -79,6 +80,7 @@
   \setcounter{subsection}{0}%
   \section*{\thesection\quad #2}%
   \addcontentsline{toc}{section}{\texorpdfstring{\thesection\quad #2}{\thesection\space #2}}%
+  \sectionmark{\thesection\quad #2}%
 }
 
 % Statement environments share one chapter.section.item counter.

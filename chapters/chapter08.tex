@@ -1,2 +1,656 @@
 \NoteChapter{7}{Chapter8 Sobolev空间与一维边值问题的变分形式}
-\NoteSection{1}{1}
+\NoteSection{1}{引入}
+
+对于如下的微分方程：
+\begin{equation*}
+    -u'' + u = f
+\end{equation*}
+
+引入任意的检验函数$\varphi \in C^1 ([a,b])$，
+并进行分部积分（假设无边界项），得到：
+\begin{equation*}
+    \int_{a}^{b} u' \varphi' +
+    \int_{a}^{b} u \varphi =
+    \int_{a}^{b} f \varphi
+\end{equation*}
+
+注意原方程的解需要是二阶可导的，
+而转化之后的方程的解只需要一阶可导.
+这样的解称为原方程的弱解.
+
+本章将通过以下的步骤，
+建立偏微分方程的变分理论：
+
+\begin{enumerate}
+    \item 严格定义弱解，建立Sobolev空间.
+    \item 利用Lax-Milgram定理，以变分形式证明弱解的存在唯一性.
+    \item 证明如果弱解二阶可导，则它是经典解（显然）.
+\end{enumerate}
+
+
+\NoteSection{2}{Sobolev空间$W^{1,p}$}
+
+设$I = (a,b)$是开区间（允许$a,b$取无穷）.
+设$1 \le p \le \infty$.
+
+\begin{definition}[Sobolev空间$W^{1,p}$]
+    \begin{equation*}
+        W^{1,p}(I)
+        = \left\{
+            u \in L^{p}(I):
+            \exists g \in L^{p}(I)~\text{使得}
+            \int_I u \varphi ' = - \int_I g \varphi, ~ \forall \varphi \in C_c^1 (I)
+        \right\}
+    \end{equation*}
+
+    这里的$\varphi$称为测试函数，
+    $g$称为$u$的弱导数，
+    也记$g = u'$.
+\end{definition}
+
+\begin{remarkbox}
+    \textbf{Remark}：
+    一般来说，弱导数$g \in L_{loc}^1$即可.
+    $W^{1,p}$的定义要求$u$及其弱导数都是$L^p$函数.
+\end{remarkbox}
+
+若$u \in C^1(I) \cap L^p(I)$，
+且$u' \in L^p(I)$，
+则$u \in W^{1,p}$.
+此时显然$u$的弱导数就是经典导数.
+
+通常默认$W^{1,p}$空间装备如下的范数：
+\begin{equation*}
+    \left\| u \right\|_{W^{1,p}}
+    = \left\| u \right\|_p + \left\| u' \right\|_p
+\end{equation*}
+
+或者与之等价的范数（当$1 \le p < \infty$）：
+\begin{equation*}
+    \left\| u \right\|_{W^{1,p}} =
+    \left( \left\| u \right\|_p^p + \left\| u' \right\|_p^p \right)^{1/p}
+\end{equation*}
+
+特别地，我们也将$W^{1,2}$记为$H^1$.
+$H^1$通常装备如下的内积：
+\begin{equation*}
+    (u,v)_{H^1} = (u,v)_2 + (u',v')_2
+\end{equation*}
+
+\begin{proposition}
+    对于$1 \le p \le \infty$，
+    $W^{1,p}$是Banach空间.
+    对于$1 < p < \infty$，
+    它是自反的；
+    对于$1 \le p < \infty$，
+    它是可分的.
+    $H^1$是可分Hilbert空间.
+\end{proposition}
+
+\begin{remarkbox}
+    \textbf{Remark}：
+    核心思想是考虑$W^{1,p}$到乘积空间
+    $L^p \times L^p$的映射$T: u \mapsto (u , u')$.
+\end{remarkbox}
+
+\begin{lemma}
+    设$f \in L^1_{loc}(I)$，
+    使得：
+    \begin{equation*}
+        \int_I f \varphi' = 0 , \quad \forall \varphi \in C_{c}^1(I)
+    \end{equation*}
+
+    则$f = C,a.e.$
+\end{lemma}
+
+\begin{lemma}
+    设$g \in L_{loc}^1(I)$，
+    对于给定的$y_0 \in I$，
+    设：
+    \begin{equation*}
+        v(x) = \int_{y_0}^{x} g(t) \mathrm{d}t
+    \end{equation*}
+
+    则$v \in C(I)$，
+    且$v$的弱导数为$g$.
+\end{lemma}
+
+\begin{theorem}
+    设$u \in W^{1,p}(I)$，$1 \le p \le \infty$.
+    则必然存在连续函数$\tilde{u} \in C(\overline{I})$，
+    使得$\tilde{u} = u, a.e.$并且：
+    \begin{equation*}
+        \tilde{u}(x) - \tilde{u}(y) =
+        \int_{y}^{x} u'(t) \mathrm{d}t
+    \end{equation*}
+\end{theorem}
+
+\begin{remarkbox}
+    \textbf{Remark}：
+    上述定理刻画了$W^{1,p}$空间的一些基本性质.
+    首先，$W^{1,p}$可以理解为$L^p$函数的原函数（弱导数意义下）集合.
+    若$u \in W^{1,p}$，
+    则所有与$u$几乎处处相等的函数也都属于$W^{1,p}$，
+    它们具有相同的弱导数.
+    因此，类似于$L^p$空间，$W^{1,p}$空间中的元素也可以按$a.e.$等价类来理解.
+    对于每个等价类$u$，
+    我们一定可以选取一个连续函数$\tilde{u}$作为代表元.
+\end{remarkbox}
+
+\begin{proposition}[$W^{1,p}$的对偶判别]
+    设$u \in L^p(I)$，$1 < p \le \infty$.
+    则$u \in W^{1,p}(I)$当且仅当存在常数$C>0$，使得
+    \begin{equation*}
+        \left|\int_I u\varphi'\right|
+        \le C\|\varphi\|_{L^{q}(I)},
+        \quad \forall \varphi \in C_c^1(I).
+    \end{equation*}
+    此时可取$C=\|u'\|_{L^p(I)}$.
+\end{proposition}
+
+\begin{proposition}[$W^{1,\infty}$的Lipschitz连续性]
+    设$u \in L^\infty(I)$.
+    则$u \in W^{1,\infty}(I)$当且仅当存在常数$C>0$，使得
+    \begin{equation*}
+        |u(x)-u(y)|\le C|x-y|,
+        \quad a.e.\ x,y\in I.
+    \end{equation*}
+    换言之，$W^{1,\infty}(I)$中的代表元是Lipschitz连续函数.
+\end{proposition}
+
+\begin{proposition}[$W^{1,p}$的平移判别]
+    设$u \in L^p(\mathbb{R})$，$1<p<\infty$，
+    并记平移算子$(\tau_hu)(x)=u(x+h)$.
+    则$u \in W^{1,p}(\mathbb{R})$当且仅当存在常数$C>0$，使得
+    \begin{equation*}
+        \|\tau_hu-u\|_{L^p(\mathbb{R})}\le C|h|,
+        \quad \forall h\in\mathbb{R}.
+    \end{equation*}
+    若$u \in W^{1,p}(\mathbb{R})$，可取$C=\|u'\|_{L^p(\mathbb{R})}$.
+\end{proposition}
+
+\begin{theorem}[$W^{1,p}(I) \to W^{1,p}(\mathbb{R})$的延拓]
+    对任意$1\le p\le\infty$，
+    存在有界线性算子
+    \begin{equation*}
+        P:W^{1,p}(I)\longrightarrow W^{1,p}(\mathbb{R}),
+    \end{equation*}
+    使得$Pu|_I=u$，并且
+    \begin{equation*}
+        \|Pu\|_{L^p(\mathbb{R})}\le C\|u\|_{L^p(I)},
+        \qquad
+        \|Pu\|_{W^{1,p}(\mathbb{R})}\le C\|u\|_{W^{1,p}(I)},
+    \end{equation*}
+    其中$C$只依赖于区间$I$.
+\end{theorem}
+
+\begin{theorem}[光滑函数的稠密性]
+    设$u\in W^{1,p}(I)$，$1\le p<\infty$.
+    则存在序列$u_n\in C_c^\infty(\mathbb{R})$，使得
+    \begin{equation*}
+        u_n|_I\longrightarrow u
+        \quad \text{于}~W^{1,p}(I).
+    \end{equation*}
+\end{theorem}
+
+\begin{remarkbox}
+    \textbf{Remark}：
+    这里一般不能要求$u_n\in C_c^\infty(I)$.
+\end{remarkbox}
+
+\begin{theorem}[一维Sobolev嵌入]
+    存在常数$C>0$，使得对任意$1\le p\le\infty$及
+    $u\in W^{1,p}(I)$，有
+    \begin{equation*}
+        \|u\|_{L^\infty(I)}\le C\|u\|_{W^{1,p}(I)}.
+    \end{equation*}
+    因而$W^{1,p}(I)\hookrightarrow L^\infty(I)$是连续嵌入.
+    若$I$有界，则还有：
+    \begin{enumerate}
+        \item 当$1<p\le\infty$时，
+        $W^{1,p}(I)\hookrightarrow C(\overline I)$是紧嵌入；
+        \item 当$1\le q<\infty$时，
+        $W^{1,1}(I)\hookrightarrow L^q(I)$是紧嵌入.
+    \end{enumerate}
+\end{theorem}
+
+\begin{corollary}[无穷远处的行为]
+    设$I$是无界区间，$u\in W^{1,p}(I)$，$1\le p<\infty$.
+    则其连续代表元满足
+    \begin{equation*}
+        \lim_{\substack{|x|\to\infty\\x\in I}}u(x)=0.
+    \end{equation*}
+\end{corollary}
+
+\begin{corollary}
+    弱导数也成立函数乘积的求导法则（分部积分公式），
+    以及复合函数求导法则.
+\end{corollary}
+
+\NoteSection{3}{高阶Sobolev空间$W^{m,p}$}
+
+设$m\ge2$为整数，$1\le p\le\infty$.
+
+\begin{definition}[高阶Sobolev空间]
+    递归定义
+    \begin{equation*}
+        W^{m,p}(I)
+        =\left\{u\in W^{m-1,p}(I):u'\in W^{m-1,p}(I)\right\}.
+    \end{equation*}
+    等价地，$u\in W^{m,p}(I)$当且仅当存在
+    $g_1,\ldots,g_m\in L^p(I)$，使得
+    \begin{equation*}
+        \int_I uD^j\varphi
+        =(-1)^j\int_I g_j\varphi,
+        \quad \forall\varphi\in C_c^\infty(I),\quad 1\le j\le m.
+    \end{equation*}
+    记$D^ju=g_j$，并记$H^m(I)=W^{m,2}(I)$.
+\end{definition}
+
+$W^{m,p}(I)$装备范数
+\begin{equation*}
+    \|u\|_{W^{m,p}}
+    =\sum_{j=0}^m\|D^ju\|_{L^p},
+    \qquad D^0u=u.
+\end{equation*}
+
+$H^m(I)$装备内积
+\begin{equation*}
+    (u,v)_{H^m}
+    =\sum_{j=0}^m(D^ju,D^jv)_{L^2}.
+\end{equation*}
+
+\begin{proposition}
+    $W^{m,p}(I)$是Banach空间.
+    当$1<p<\infty$时它是自反的；
+    当$1\le p<\infty$时它是可分的.
+    $H^m(I)$是可分Hilbert空间.
+\end{proposition}
+
+\begin{proposition}[高阶范数的等价形式]
+    范数$\|\cdot\|_{W^{m,p}}$与
+    \begin{equation*}
+        \|u\|_{L^p}+\|D^mu\|_{L^p}
+    \end{equation*}
+    等价.
+    更精确地，对任意$1\le j\le m-1$及$\varepsilon>0$，
+    存在常数$C=C(\varepsilon,I,j)$，使得
+    \begin{equation*}
+        \|D^ju\|_{L^p}
+        \le\varepsilon\|D^mu\|_{L^p}+C\|u\|_{L^p},
+        \quad \forall u\in W^{m,p}(I).
+    \end{equation*}
+\end{proposition}
+
+\begin{theorem}[高阶Sobolev嵌入]
+    若$I$有界，则
+    \begin{equation*}
+        W^{m,p}(I)\hookrightarrow C^{m-1}(\overline I)
+    \end{equation*}
+    是连续嵌入；当$1<p\le\infty$时，该嵌入还是紧的.
+\end{theorem}
+
+\begin{remarkbox}
+    \textbf{Remark}：
+    对$1\le p<\infty$，可定义
+    $W_0^{m,p}(I)$为$C_c^m(I)$在$W^{m,p}(I)$中的闭包.
+    它可刻画为
+    \begin{equation*}
+        W_0^{m,p}(I)
+        =\left\{u\in W^{m,p}(I):
+        u=Du=\cdots=D^{m-1}u=0~\text{于}\ \partial I\right\}.
+    \end{equation*}
+    可见$W_0^{2,p}(I)$同时要求$u$和$u'$在边界为$0$，
+    因此不能将其理解为$W^{2,p}(I)\cap W_0^{1,p}(I)$.
+\end{remarkbox}
+
+\NoteSection{4}{$W_0^{1,p}$空间}
+
+\begin{definition}
+    设$1 \le p < \infty$，
+    $W_0^{1,p}$定义为$C_c^1(I)$在$W^{1,p}$中的闭包.
+\end{definition}
+
+特别地，
+记$H_0^1(I) = W_0^{1,2}(I)$.
+
+$W_0^{1,p}$是可分Banach空间.
+对于$p>1$，它是自反空间.
+$H_0^1$是可分Hilbert空间.
+
+\begin{remarkbox}
+    \textbf{Remark}：
+    $W_0^{1,p}$是在$W^{1,p}$的基础上，
+    添加了边界取值为$0$的边界条件
+    （这一点在下一个定理中严格描述）.
+    因此，对于Dirichlet边界条件，
+    取$W_0^{1,p}$作为函数空间是方便的，
+    并不需要在$W^{1,p}$的基础上额外考虑边界条件.
+    若$I = \mathbb{R}$，
+    因为没有边界，
+    则$W_0^{1,p}(\mathbb{R}) = W^{1,p}(\mathbb{R})$.
+\end{remarkbox}
+
+\begin{theorem}
+    设$u \in W^{1,p}(I)$，
+    则$u \in W_0^{1,p}(I)$当且仅当
+    在边界$\partial I$上$u=0$.
+\end{theorem}
+
+\begin{proof}
+
+    (1)~“$\Rightarrow$”：
+    若$u \in W_0^{1,p}(I)$，
+    则存在序列$u_n \in C_c^1(I)$，
+    使得$u_n \to u$（按$W^{1,p}$范数）.
+    即$u_n$在$\overline{I}$上一致收敛到$u$，
+    因此在$\partial I$上$u=0$.
+
+    \medskip
+
+    (2)~“$\Leftarrow$”：
+    设$u$满足在$\partial I$上$u=0$.
+    关键是构造出序列$u_n \in C_c^1(I)$逼近$u$.
+    利用“修剪函数”$G$将$u$平滑化.
+    要求$G \in C^1(\mathbb{R})$，
+    $|G(t)| \le |t|$，
+    且：
+    \begin{equation*}
+        G(t) = \begin{cases*}
+            0 , \quad |t| \le 1 \\
+            t , \quad |t| \ge 2
+        \end{cases*}
+    \end{equation*}
+
+    $G$的作用是将小的函数值压为$0$，$\vphantom{\dfrac{1}{1}}$
+    并保证这种压缩是光滑的，
+    且整体上不会放大函数值.
+    构造序列$u_n = \dfrac{1}{n} G(nu(t))$.
+    $u_n \to u$.
+\end{proof}
+
+\begin{theorem}[Poincare不等式]
+    设$I$是有界区间，
+    则存在常数$C$（与$I$的长度有关），
+    使得：
+    \begin{equation*}
+        \left\| u \right\|_{W^{1,p}}
+        \le C \left\| u' \right\|_{L^p},\quad \forall u \in W_{0}^{1,p}(I)
+    \end{equation*}
+
+    换句话说，在$W_0^{1,p}$中，
+    $W^{1,p}$范数与$\left\| u' \right\|_{L^p}$是等价的.
+\end{theorem}
+
+\begin{proof}
+    设$I = (a,b)$.
+    任取$u \in W_0^{1,p}(I)$.
+    我们有：
+    \begin{equation*}
+        |u(x)| = |u(x) - u(a)|
+        = \left\| \int_a^{x} u'(t) \mathrm{d}t \right\|
+        \le \left\| u' \right\|_{L^1}
+    \end{equation*}
+
+    因此$\left\| u \right\|_{L^{\infty}} \le \left\| u' \right\|_{L^1}$.
+
+    利用Holder不等式：
+    \begin{equation*}
+        \left\| u' \right\|_{L^1}
+        = \int_I |u'| \mathrm{d}x
+        = \int_I |u'| \cdot 1 \mathrm{d}x
+        \le \left\| u' \right\|_{L^p} \cdot
+        \left\| 1 \right\|_{L^{q}}
+        = (b-a)^{1/q} \left\| u' \right\|_{L^p}
+    \end{equation*}
+
+    另外，估计$\left\| u \right\|_{L^p}$的大小：
+    \begin{equation*}
+        \left\| u \right\|_{L^p}
+        = \left( \int_I |u|^p \mathrm{d}x \right)^{1/p}
+        \le \left( \int_I \left\| u \right\|_{L^{\infty}}^p \mathrm{d}x \right)^{1/p}
+        = (b-a)^{1/p} \left\| u \right\|_{L^{\infty}}
+    \end{equation*}
+
+    综合两项不等式估计：
+    \begin{align*}
+        \left\| u \right\|_{W^{1,p}}
+        = \left\| u \right\|_{L^p} + \left\| u' \right\|_{L^p}
+        &\le (b-a)^{1/p} \left\| u \right\|_{L^{\infty}} + \left\| u' \right\|_{L^p} \\
+        &\le  (b-a)^{1/p} \left\| u' \right\|_{L^1} + \left\| u' \right\|_{L^p} \\
+        &\le ((b-a)^{1/p + 1/q} + 1 ) \left\| u' \right\|_{L^p}
+    \end{align*}
+\end{proof}
+
+\NoteSection{5}{齐次Dirichlet边值问题的解}
+
+考虑定义在$I = (a,b)$上的问题：
+\begin{equation*}
+    \begin{cases*}
+        -u'' + u = f \\
+        u(0) = u(1) = 0
+    \end{cases*}
+\end{equation*}
+
+这里，边界条件$u(0) = u(1) = 0$是齐次Dirichlet边界条件.
+该问题的经典解满足$u \in C^2(\overline{I})$.
+称满足如下方程的函数$u \in H_0^1(I)$为弱解：
+\begin{equation*}
+    \int_I u' v' + \int_I uv = \int_I fv ,\quad v \in H_0^1(I)
+\end{equation*}
+
+问题的研究分为三步：
+
+\medskip
+
+\textbf{A. 经典解都是弱解.} （显然）
+
+\medskip
+
+\textbf{B. 弱解的存在唯一性.} 参考下述命题：
+
+\begin{proposition}
+    在如下的问题中：
+
+    \begin{equation*}
+    \begin{cases*}
+        -u'' + u = f \\
+        u(0) = u(1) = 0
+    \end{cases*}
+    \end{equation*}
+
+    对于任给的$f \in L^2 (I)$，
+    存在唯一的弱解$u \in H_0^1$.
+    该解可以通过Dirichlet原理得到：
+    \begin{equation*}
+        u = \min_{v \in H_0^1} \left\{ \dfrac{1}{2} \int_I (v'^2 + v^2) - \int_I fv \right\}
+    \end{equation*}
+\end{proposition}
+
+\begin{proof}
+    在该问题中，
+    内积$(u,v)_{H^1}$是对称强迫双线性形式，
+    $v \mapsto \int_I fv$是线性泛函.
+    因此对问题使用Lax-Milgram定理可直接得到结论.
+\end{proof}
+
+\medskip
+
+\textbf{C. 解的正则性.}
+
+当$f \in L^2$，
+$u \in H_0^1$是弱解，
+则$u \in H^2$.
+理由是通过改写方程：
+\begin{equation*}
+    \int_I u' v' = \int_I (f-u) v
+\end{equation*}
+
+可以发现$u' \in H^1$.
+因此$u \in H^2$.
+用类似的方式可以进一步得到，
+若$f \in H^k (I)$，
+则$u \in H^{k+2} (I)$.
+
+\medskip
+
+\textbf{D. 在特定条件下弱解即经典解.}
+
+如果进一步假设$f \in C(\overline{I})$，
+则$u'' \in C(\overline{I})$，
+$u \in C^2 (\overline{I})$.
+
+
+\NoteSection{6}{其他边值问题的例子}
+
+上一节的讨论可以用于解决许多相似的问题：
+
+\begin{example}[非齐次Dirichlet边值问题]
+    \begin{equation*}
+        \begin{cases*}
+            - u'' + u = f , \quad I = (0,1) \\
+            u(0) = \alpha , u(1) = \beta
+        \end{cases*}
+    \end{equation*}
+\end{example}
+
+只需要任意取定光滑函数$u_0$，
+满足$u_0(0) = \alpha, ~u_0 (1) = \beta$，
+问题就转化成以$v = u - u_0$为未知函数的齐次Dirichlet边值问题.
+
+\begin{example}[Sturm-Liouville问题]
+    \begin{equation*}
+        \begin{cases*}
+            -(pu')' + qu = f , \quad I = (0,1) \\
+            u(0) = u(1) = 0
+        \end{cases*}
+    \end{equation*}
+    其中$p \in C^1 (\overline{I})$，$q \in C(\overline{I})$，
+    $f \in L^2 (I)$.
+    另外，$p(x) \ge \alpha > 0$.
+\end{example}
+
+弱解所满足的变分形式方程：
+\begin{equation*}
+    \int_I p u' v' + \int_I quv = \int_I fv
+\end{equation*}
+
+这里$\int_I p u' v' + \int_I quv$是关于$(u,v)$的双线性形式.
+它是对称的，
+且当$q > 0$时，
+由$Poincare$不等式可知它也是强迫的.
+因此可以用Lax-Milgram定理，
+得知弱解$u \in H_0^1$存在唯一，
+且：
+\begin{equation*}
+    u = \min_{v \in H_0^1 (I)}
+    \left\{ \dfrac{1}{2} \int_{I} (pv'^2 + q v^2) - \int_I fv \right\}
+\end{equation*}
+
+弱解的正则性如上一小节的讨论，$u \in H^2$.
+
+\begin{example}[Sturm-Liouville问题的推广]
+    \begin{equation*}
+        \begin{cases*}
+            -(pu')' + ru' + qu = f , \quad I = (0,1) \\
+            u(0) = u(1) = 0
+        \end{cases*}
+    \end{equation*}
+
+    $p,q,f$的定义同上一例.
+    $r \in C(\overline{I})$.
+\end{example}
+
+这一次的双线性形式是$a(u,v) = \int_I pu'v' + \int_I ru' v + \int_I quv$.
+但是注意它不是对称的，
+也不一定是强迫的.
+需要它是强迫的才能用Lax-Milgram定理.
+
+\begin{example}[齐次Neumann边值问题]
+    \begin{equation*}
+        \begin{cases*}
+            - u'' + u = f , \quad I = (0,1) \\
+            u'(0) = u'(1) = 0
+        \end{cases*}
+    \end{equation*}
+\end{example}
+
+这次的问题没有给出$u(0)$和$u(1)$，
+因此再用$H_0^1$作为函数空间就没有意义了.
+取$H^1$作为函数空间.
+假如该问题存在经典解$u$，
+那么它满足变分形式：
+\begin{equation*}
+    \int_I u' v' + \int_I uv = \int_I fv
+\end{equation*}
+
+注意这一步分部积分过程中利用了边界条件$u'(0) = u'(1) = 0$.
+利用Lax-Milgram定理可知存在唯一$u \in H^1(I)$满足该方程.
+$u \in H^2(I)$.
+但$u$是否的确为原问题的解？
+将$u$代入回变分形式的方程，
+反向分部积分回去：
+\begin{equation*}
+    \int_I (-u'' + u -f) v + u'(1) v(1) - u'(0) v(0) = 0 ,\quad \forall v \in H^1 (I)
+\end{equation*}
+
+特别地，
+如果只考虑任意的$v \in H_0^1$，
+则根据变分原理可知$-u'' + u -f =0$几乎处处成立.
+同时：
+\begin{equation*}
+    u'(1) v(1) - u'(0) v(0) = 0 ,\quad \forall v \in H^1 (I)
+\end{equation*}
+
+由$v$的任意性可知，
+$u'(0) = u'(1) = 0$，
+因此$u$的确为原问题的解.
+
+\begin{example}[非齐次Neumann边值问题]
+    \begin{equation*}
+        \begin{cases*}
+            - u'' + u = f , \quad I = (0,1) \\
+            u'(0)= \alpha ,~ u'(1) = \beta
+        \end{cases*}
+    \end{equation*}
+\end{example}
+
+与上一个例子基本相同，只不过用Lax-Milgram定理时，
+线性泛函是：
+\begin{equation*}
+    v \mapsto \int_I fv - \alpha v(0) + \beta v(1)
+\end{equation*}
+
+\begin{example}[混合边界条件]
+    \begin{equation*}
+        \begin{cases*}
+            - u'' + u = f , \quad I = (0,1) \\
+            u(0)= 0 ,~ u'(1) = 0
+        \end{cases*}
+    \end{equation*}
+\end{example}
+
+使用函数空间$H = \left\{ v \in H^1(I) ; v(0) = 0 \right\}$.
+
+\begin{example}[周期边界条件]
+    \begin{equation*}
+        \begin{cases*}
+            - u'' + u = f , \quad I = (0,1) \\
+            u(0)= u(1) , ~ u'(0) = u'(1)
+        \end{cases*}
+    \end{equation*}
+\end{example}
+
+使用函数空间$H = \left\{ v \in H^1(I) ; v(0) = v(1) \right\}$.
+
+
+\begin{example}[无穷远边界条件]
+    \begin{equation*}
+        \begin{cases*}
+            - u'' + u = f , \quad I = \mathbb{R} \\
+            u(x) \to 0 ~ (|x| \to \infty)
+        \end{cases*}
+    \end{equation*}
+
+
+\end{example}
