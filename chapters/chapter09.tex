@@ -1,27 +1,10 @@
-\NoteChapter{8}{Chapter9 多维Sobolev空间与椭圆边值问题的变分形式}
-\chaptermark{Chapter9 多维Sobolev空间与椭圆边值问题的变分形式}
-
-第八章讨论了区间$I\subset\mathbb{R}$上的Sobolev空间.
-在那里，弱导数只有一个，边界只是区间的两个端点，
-而且每个$W^{1,p}(I)$函数都有连续代表元.
-本章把这些结论推广到开集$\Omega\subset\mathbb{R}^N$.
-
-推广时有三件事情需要特别注意：
-
-\begin{enumerate}
-    \item 一维导数$u'$变成梯度
-    $\nabla u=(\partial_1u,\ldots,\partial_Nu)$；
-    \item 边界$\partial\Omega$不再是有限个点，
-    “$u=0$于边界上”的含义需要借助$W_0^{1,p}(\Omega)$或迹理论来表达；
-    \item 一维中$W^{1,p}\hookrightarrow L^\infty$对所有$p\ge1$都成立，
-    多维中则要比较$p$与空间维数$N$.
-\end{enumerate}
-
-这三点贯穿本章全部内容.
+\chapter{多维Sobolev空间与椭圆边值问题的变分形式}
 
 
-\NoteSection{1}{Sobolev空间的定义与基本性质}
-\sectionmark{9.1\quad Sobolev空间的定义与基本性质}
+第五章讨论了区间$I\subset\mathbb{R}$上的Sobolev空间.
+本章把这些结论推广到$N$维开集$\Omega\subset\mathbb{R}^N$.
+
+\section{Sobolev空间的定义与基本性质}
 
 设$\Omega\subset\mathbb{R}^N$是开集，$1\le p\le\infty$.
 记$x=(x_1,\ldots,x_N)$，并把$\partial_i$作为
@@ -233,8 +216,7 @@ $H^1(\Omega)$的内积为
 \end{proposition}
 
 
-\NoteSection{2}{延拓算子}
-\sectionmark{9.2\quad 延拓算子}
+\section{延拓算子}
 
 许多Sobolev不等式最容易先在整个空间$\mathbb{R}^N$上证明.
 为了把这些结论应用到$\Omega$，
@@ -327,8 +309,7 @@ $\mathbb{R}^N$上的Sobolev函数，
 \end{remarkbox}
 
 
-\NoteSection{3}{Sobolev不等式与紧嵌入}
-\sectionmark{9.3\quad Sobolev不等式与紧嵌入}
+\section{Sobolev不等式与紧嵌入}
 
 一维中，$W^{1,p}(I)$对所有$p\ge1$都嵌入$L^\infty(I)$.
 在$N$维中，结论由$p$和$N$的大小关系决定.
@@ -515,8 +496,7 @@ $\mathbb{R}^N$上的Sobolev函数，
 \end{example}
 
 
-\NoteSection{4}{零边界空间与Poincare不等式}
-\sectionmark{9.4\quad 零边界空间与Poincare不等式}
+\section{零边界空间与Poincare不等式}
 
 \begin{definition}[零边界Sobolev空间]
     设$1\le p<\infty$，定义
@@ -607,39 +587,8 @@ $\mathbb{R}^N$上的Sobolev函数，
     这与$\|u\|_{L^p}=1$矛盾.
 \end{proof}
 
-\begin{example}[为什么要排除常数函数]
-    在$W^{1,p}(\Omega)$上，非零常数函数满足$\nabla u=0$，
-    但$\|u\|_{L^p}>0$.
-    因此Poincare不等式不能对整个$W^{1,p}(\Omega)$成立.
-    零边界条件正好消除了这些常数函数.
-\end{example}
 
-\begin{definition}[负阶Sobolev空间]
-    设$1<p<\infty$，$p'=p/(p-1)$.
-    定义
-    \begin{equation*}
-        W^{-1,p'}(\Omega)=\bigl(W_0^{1,p}(\Omega)\bigr)^*,
-        \qquad H^{-1}(\Omega)=\bigl(H_0^1(\Omega)\bigr)^*.
-    \end{equation*}
-\end{definition}
-
-每个$F\in W^{-1,p'}(\Omega)$都可以写成
-\begin{equation*}
-    \langle F,v\rangle
-    =\int_\Omega f_0v
-    +\sum_{i=1}^N\int_\Omega f_i\partial_i v,
-    \qquad f_i\in L^{p'}(\Omega).
-\end{equation*}
-在分布意义下，这相当于
-\begin{equation*}
-    F=f_0-\sum_{i=1}^N\partial_i f_i.
-\end{equation*}
-这说明弱方程右端不一定非要是普通函数，
-也可以是某些分布.
-
-
-\NoteSection{5}{椭圆边值问题的变分形式}
-\sectionmark{9.5\quad 椭圆边值问题的变分形式}
+\section{椭圆边值问题的变分形式}
 
 设$\Omega\subset\mathbb{R}^N$是有界开集.
 先考虑齐次Dirichlet问题
@@ -799,8 +748,7 @@ $a(u,u)=\|\nabla u\|_2^2$强迫.
 \end{example}
 
 
-\NoteSection{6}{弱解的正则性}
-\sectionmark{9.6\quad 弱解的正则性}
+\section{弱解的正则性}
 
 Lax--Milgram定理只给出$u\in H^1$.
 原方程却含有二阶导数，
@@ -901,8 +849,7 @@ Lax--Milgram定理只给出$u\in H^1$.
 \end{example}
 
 
-\NoteSection{7}{最大值原理}
-\sectionmark{9.7\quad 最大值原理}
+\section{最大值原理}
 
 最大值原理把微分方程的符号信息转化为解的点态估计.
 在弱解框架中，不能直接在最大值点计算二阶导数，
@@ -997,8 +944,7 @@ Lax--Milgram定理只给出$u\in H^1$.
 \end{example}
 
 
-\NoteSection{8}{特征函数与谱分解}
-\sectionmark{9.8\quad 特征函数与谱分解}
+\section{特征函数与谱分解}
 
 设$\Omega$是有界开集.
 考虑Dirichlet特征值问题

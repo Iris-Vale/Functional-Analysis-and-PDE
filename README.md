@@ -6,16 +6,23 @@ Haim Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equat
 
 ## 进度
 
-目前已整理的内容包括：
+笔记按照当前内容顺序自动编号，不沿用教材原章号：
 
-- 第三章：弱拓扑、弱星拓扑、自反性、可分性与一致凸性；
-- 第五章：Hilbert 空间、Gelfand 三元组、Lax--Milgram 定理与标准正交基；
-- 第六章：紧算子、Riesz--Fredholm 理论、紧算子的谱与紧自伴算子的谱分解；
-- 第七章：极大单调算子、预解式、Yosida 近似与 Hille--Yosida 定理；
-- 第八章：一维 Sobolev 空间、弱导数、$W_0^{1,p}$、齐次 Dirichlet 问题及其他边值问题的变分形式；
-- 第九章：多维 Sobolev 空间、延拓算子、Sobolev 嵌入与紧嵌入、零边界空间、椭圆边值问题的弱形式、正则性、最大值原理及谱分解。
+- 第 1 章：弱拓扑、弱星拓扑、自反性、可分性与一致凸性；
+- 第 2 章：Hilbert 空间、Gelfand 三元组、Lax--Milgram 定理与标准正交基；
+- 第 3 章：紧算子、Riesz--Fredholm 理论、紧算子的谱与紧自伴算子的谱分解；
+- 第 4 章：极大单调算子、预解式、Yosida 近似与 Hille--Yosida 定理；
+- 第 5 章：一维 Sobolev 空间、弱导数、高阶 Sobolev 空间、$W_0^{1,p}$、边值问题的变分形式与最大值原理；
+- 第 6 章：多维 Sobolev 空间、延拓算子、Sobolev 嵌入与紧嵌入、零边界空间、椭圆边值问题的弱形式、正则性、最大值原理及谱分解。
 
-最近更新：第九章多维 Sobolev 空间与椭圆边值问题。
+章节源码使用标准的 `\chapter`、`\section` 命令，VS Code 的 LaTeX Structure
+面板可以直接显示并跳转到完整文档结构。使用 XeLaTeX 构建主文件：
+
+```bash
+latexmk -xelatex Brezis_notes.tex
+```
+
+最近更新：改用自动章节编号，并补充多维 Sobolev 空间与椭圆边值问题。
 
 最新版 PDF 可在仓库的 [Releases](https://github.com/Iris-Vale/Functional-Analysis-and-PDE/releases/latest) 页面下载。
 

@@ -37,7 +37,7 @@
 \setstretch{1.25}
 \setlength{\parindent}{2em}
 \setlength{\parskip}{0.25em}
-\setlength{\headheight}{14pt}
+\setlength{\headheight}{22pt}
 \setlist{itemsep=0.25em,topsep=0.35em}
 
 \hypersetup{
@@ -53,33 +53,18 @@
 \fancyhead[LO]{\small\nouppercase{\rightmark}}
 \fancyhead[RE]{\small 泛函分析与偏微分方程}
 \renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
-\renewcommand{\sectionmark}[1]{\markright{#1}}
+\renewcommand{\chaptermark}[1]{\markboth{Chapter~\thechapter\quad #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
 
 \titleformat{\chapter}[display]
   {\normalfont\huge\bfseries\color{darkblue}}
-  {}{0pt}{\Huge}
+  {\Large Chapter~\thechapter}{0.5em}{\Huge}
 \titleformat{\section}
   {\normalfont\Large\bfseries\color{darkblue}}
-  {}{0pt}{}
+  {\thesection}{1em}{}
 \titleformat{\subsection}
   {\normalfont\large\bfseries\color{darkblue}}
-  {}{0pt}{}
-
-\newcommand{\NoteChapter}[2]{%
-  \setcounter{chapter}{#1}%
-  \refstepcounter{chapter}%
-  \setcounter{section}{0}%
-  \chapter*{#2}%
-  \addcontentsline{toc}{chapter}{#2}%
-}
-\newcommand{\NoteSection}[2]{%
-  \setcounter{section}{\numexpr#1-1\relax}%
-  \refstepcounter{section}%
-  \setcounter{subsection}{0}%
-  \section*{\thesection\quad #2}%
-  \addcontentsline{toc}{section}{\texorpdfstring{\thesection\quad #2}{\thesection\space #2}}%
-}
+  {\thesubsection}{1em}{}
 
 % Statement environments share one chapter.section.item counter.
 \newcounter{thmsubsec}[section]
