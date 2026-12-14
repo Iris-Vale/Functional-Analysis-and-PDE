@@ -1,0 +1,1096 @@
+\NoteChapter{8}{Chapter9 多维Sobolev空间与椭圆边值问题的变分形式}
+\chaptermark{Chapter9 多维Sobolev空间与椭圆边值问题的变分形式}
+
+第八章讨论了区间$I\subset\mathbb{R}$上的Sobolev空间.
+在那里，弱导数只有一个，边界只是区间的两个端点，
+而且每个$W^{1,p}(I)$函数都有连续代表元.
+本章把这些结论推广到开集$\Omega\subset\mathbb{R}^N$.
+
+推广时有三件事情需要特别注意：
+
+\begin{enumerate}
+    \item 一维导数$u'$变成梯度
+    $\nabla u=(\partial_1u,\ldots,\partial_Nu)$；
+    \item 边界$\partial\Omega$不再是有限个点，
+    “$u=0$于边界上”的含义需要借助$W_0^{1,p}(\Omega)$或迹理论来表达；
+    \item 一维中$W^{1,p}\hookrightarrow L^\infty$对所有$p\ge1$都成立，
+    多维中则要比较$p$与空间维数$N$.
+\end{enumerate}
+
+这三点贯穿本章全部内容.
+
+
+\NoteSection{1}{Sobolev空间的定义与基本性质}
+\sectionmark{9.1\quad Sobolev空间的定义与基本性质}
+
+设$\Omega\subset\mathbb{R}^N$是开集，$1\le p\le\infty$.
+记$x=(x_1,\ldots,x_N)$，并把$\partial_i$作为
+$\dfrac{\partial}{\partial x_i}$的简写.
+
+\begin{definition}[弱偏导数]
+    设$u\in L^1_{\mathrm{loc}}(\Omega)$.
+    如果存在$g_i\in L^1_{\mathrm{loc}}(\Omega)$，使得
+    \begin{equation*}
+        \int_\Omega u\,\partial_i\varphi
+        =-\int_\Omega g_i\varphi,
+        \qquad \forall\varphi\in C_c^\infty(\Omega),
+    \end{equation*}
+    则称$g_i$为$u$关于$x_i$的弱偏导数，记为
+    $\partial_i u$.
+\end{definition}
+
+这个定义仍然来自分部积分.
+因为测试函数$\varphi$的支集紧含于$\Omega$，
+所以分部积分时没有边界项.
+弱偏导数若存在，则在几乎处处相等的意义下唯一.
+
+\begin{definition}[多维Sobolev空间]
+    定义
+    \begin{equation*}
+        W^{1,p}(\Omega)
+        =\left\{u\in L^p(\Omega):
+        \partial_i u\in L^p(\Omega),\ 1\le i\le N\right\}.
+    \end{equation*}
+    记
+    \begin{equation*}
+        \nabla u=(\partial_1u,\ldots,\partial_Nu),
+        \qquad H^1(\Omega)=W^{1,2}(\Omega).
+    \end{equation*}
+\end{definition}
+
+$W^{1,p}(\Omega)$通常装备范数
+\begin{equation*}
+    \|u\|_{W^{1,p}}
+    =\|u\|_{L^p}+\sum_{i=1}^N\|\partial_i u\|_{L^p}.
+\end{equation*}
+当$1\le p<\infty$时，也常用等价范数
+\begin{equation*}
+    \left(\|u\|_{L^p}^p
+    +\sum_{i=1}^N\|\partial_i u\|_{L^p}^p\right)^{1/p}.
+\end{equation*}
+$H^1(\Omega)$的内积为
+\begin{equation*}
+    (u,v)_{H^1}
+    =\int_\Omega uv+\int_\Omega\nabla u\cdot\nabla v.
+\end{equation*}
+
+\begin{proposition}[完备性、自反性与可分性]
+    对任意$1\le p\le\infty$，
+    $W^{1,p}(\Omega)$是Banach空间.
+    当$1<p<\infty$时它是自反的；
+    当$1\le p<\infty$时它是可分的.
+    $H^1(\Omega)$是可分Hilbert空间.
+\end{proposition}
+
+\begin{remarkbox}
+    \textbf{核心思想：}
+    与一维情形完全相同，考虑映射
+    \begin{equation*}
+        T:u\longmapsto (u,\partial_1u,\ldots,\partial_Nu)
+    \end{equation*}
+    从$W^{1,p}(\Omega)$到$(L^p(\Omega))^{N+1}$.
+    弱导数定义说明$T$的像是闭子空间，
+    因而$W^{1,p}$继承了乘积空间的完备性、
+    自反性与可分性.
+\end{remarkbox}
+
+\begin{example}[光滑函数与弱偏导数]
+    若$u\in C^1(\Omega)\cap L^p(\Omega)$，
+    并且每个经典偏导数$\partial_i u$都属于$L^p(\Omega)$，
+    则$u\in W^{1,p}(\Omega)$，
+    其弱偏导数与经典偏导数一致.
+\end{example}
+
+
+\begin{theorem}[Friedrichs局部光滑逼近]
+    设$u\in W^{1,p}(\Omega)$，$1\le p<\infty$.
+    则存在$u_n\in C_c^\infty(\mathbb{R}^N)$，使得
+    \begin{equation*}
+        u_n|_\Omega\longrightarrow u
+        \quad\text{于 }L^p(\Omega),
+    \end{equation*}
+    并且对每个$\omega\Subset\Omega$，
+    \begin{equation*}
+        \nabla u_n\longrightarrow\nabla u
+        \quad\text{于 }L^p(\omega)^N.
+    \end{equation*}
+    特别地，当$\Omega=\mathbb{R}^N$时，
+    $u_n\to u$于$W^{1,p}(\mathbb{R}^N)$.
+\end{theorem}
+
+\begin{proof}
+    先把$u$在$\Omega$外延为$0$，再与磨光核$\rho_n$卷积.
+    零延拓在边界附近未必属于$W^{1,p}(\mathbb{R}^N)$，
+    所以这里只能先得到内部区域$\omega\Subset\Omega$上的梯度收敛.
+    最后乘以逐渐扩大的截断函数，使近似函数具有紧支集.
+\end{proof}
+
+\begin{remarkbox}
+    \textbf{局部逼近与整体逼近的区别：}
+    对任意开集$\Omega$，Meyers--Serrin定理保证
+    $C^\infty(\Omega)\cap W^{1,p}(\Omega)$在$W^{1,p}(\Omega)$中稠密.
+    但若要求近似函数来自$C_c^\infty(\mathbb{R}^N)$并在整个$\Omega$上
+    按$W^{1,p}$范数收敛，就需要边界具有额外正则性.
+\end{remarkbox}
+
+\begin{proposition}[差商判别]
+    设$u\in L^p(\Omega)$，$1<p\le\infty$.
+    则下列条件等价：
+    \begin{enumerate}
+        \item $u\in W^{1,p}(\Omega)$；
+        \item 存在$C>0$，使得对所有$\omega\Subset\Omega$以及
+        $|h|<\operatorname{dist}(\omega,\partial\Omega)$，有
+        \begin{equation*}
+            \|u(\cdot+h)-u\|_{L^p(\omega)}\le C|h|.
+        \end{equation*}
+    \end{enumerate}
+    当$\Omega=\mathbb{R}^N$时可取
+    $C=\|\nabla u\|_{L^p(\mathbb{R}^N)}$.
+\end{proposition}
+
+\begin{proof}
+    若$u$光滑，则沿线段$x+th$使用一维微积分公式：
+    \begin{equation*}
+        u(x+h)-u(x)=\int_0^1 h\cdot\nabla u(x+th)\,\mathrm{d}t.
+    \end{equation*}
+    积分后得到差商估计，再用光滑逼近推广到一般$W^{1,p}$函数.
+
+    反过来，差商的一致有界性说明分布偏导数对测试函数给出
+    $L^{p'}$上的有界线性泛函.
+    利用$L^p$对偶表示即可得到$\partial_i u\in L^p$.
+\end{proof}
+
+\begin{remarkbox}
+    当$p=1$时，“$W^{1,1}$推出差商估计”仍然成立，
+    但反向结论不再成立.
+    满足相应差商估计的更大空间是有界变差函数空间$BV$.
+    因而条件$p>1$不是单纯的技术限制.
+\end{remarkbox}
+
+\begin{proposition}[乘积与复合函数求导]
+    \begin{enumerate}
+        \item 若$u,v\in W^{1,p}(\Omega)\cap L^\infty(\Omega)$，则
+        $uv\in W^{1,p}(\Omega)$，且
+        \begin{equation*}
+            \partial_i(uv)=v\partial_i u+u\partial_i v.
+        \end{equation*}
+        \item 若$G\in C^1(\mathbb{R})$且$G(0)=0$、$G'$有界，
+        则对$u\in W^{1,p}(\Omega)$有
+        \begin{equation*}
+            G(u)\in W^{1,p}(\Omega),
+            \qquad \partial_iG(u)=G'(u)\partial_i u.
+        \end{equation*}
+    \end{enumerate}
+\end{proposition}
+
+\begin{proposition}[坐标变换]
+    设$H:\Omega'\to\Omega$是$C^1$微分同胚，
+    $H,H^{-1}$的Jacobi矩阵都有界.
+    若$u\in W^{1,p}(\Omega)$，则
+    $u\circ H\in W^{1,p}(\Omega')$，并且
+    \begin{equation*}
+        \partial_{y_j}(u\circ H)(y)
+        =\sum_{i=1}^N
+        (\partial_{x_i}u)(H(y))\,\partial_{y_j}H_i(y).
+    \end{equation*}
+\end{proposition}
+
+这个命题说明经典的链式法则在弱导数意义下仍成立，
+也是后面“把弯曲边界拉平”的依据.
+
+第二条是截断方法的基础.
+例如取$G(t)=t^+=\max\{t,0\}$的光滑逼近，
+可得$u^+\in W^{1,p}$，并且
+\begin{equation*}
+    \nabla u^+=\mathbf{1}_{\{u>0\}}\nabla u
+    \quad\text{几乎处处}.
+\end{equation*}
+最大值原理将反复使用这一事实.
+
+\begin{definition}[高阶Sobolev空间]
+    设$m\ge2$，以多重指标
+    $\alpha=(\alpha_1,\ldots,\alpha_N)$记
+    \begin{equation*}
+        |\alpha|=\alpha_1+\cdots+\alpha_N,
+        \qquad
+        D^\alpha u
+        =\partial_1^{\alpha_1}\cdots\partial_N^{\alpha_N}u.
+    \end{equation*}
+    定义
+    \begin{equation*}
+        W^{m,p}(\Omega)
+        =\left\{u\in L^p(\Omega):
+        D^\alpha u\in L^p(\Omega),\ |\alpha|\le m\right\},
+    \end{equation*}
+    并记$H^m(\Omega)=W^{m,2}(\Omega)$.
+\end{definition}
+
+\begin{proposition}
+    $W^{m,p}(\Omega)$是Banach空间.
+    当$1<p<\infty$时它是自反的；
+    当$1\le p<\infty$时它是可分的.
+    $H^m(\Omega)$是可分Hilbert空间.
+\end{proposition}
+
+
+\NoteSection{2}{延拓算子}
+\sectionmark{9.2\quad 延拓算子}
+
+许多Sobolev不等式最容易先在整个空间$\mathbb{R}^N$上证明.
+为了把这些结论应用到$\Omega$，
+我们希望把$u\in W^{1,p}(\Omega)$延拓成
+$\mathbb{R}^N$上的Sobolev函数，
+并且延拓后范数仍然受到控制.
+
+\begin{definition}[$C^1$区域]
+    称开集$\Omega$具有$C^1$边界，
+    如果对每个$x_0\in\partial\Omega$，
+    都能在$x_0$附近通过一个$C^1$可逆坐标变换，
+    把$\Omega$局部变成半立方体
+    \begin{equation*}
+        Q_+=\{(x',x_N):|x'|<1,\ 0<x_N<1\},
+    \end{equation*}
+    并把$\partial\Omega$局部变成平面$x_N=0$.
+\end{definition}
+
+这个定义的含义是：边界在局部可以被“拉平”，
+并且拉平过程不会破坏一阶导数.
+
+\begin{theorem}[延拓定理]
+    设$\Omega$具有$C^1$边界且$\partial\Omega$有界.
+    则对每个$1\le p\le\infty$，存在有界线性算子
+    \begin{equation*}
+        P:W^{1,p}(\Omega)\longrightarrow W^{1,p}(\mathbb{R}^N),
+    \end{equation*}
+    使得
+    \begin{equation*}
+        Pu|_\Omega=u,
+        \qquad
+        \|Pu\|_{L^p(\mathbb{R}^N)}\le C\|u\|_{L^p(\Omega)},
+    \end{equation*}
+    以及
+    \begin{equation*}
+        \|Pu\|_{W^{1,p}(\mathbb{R}^N)}
+        \le C\|u\|_{W^{1,p}(\Omega)}.
+    \end{equation*}
+\end{theorem}
+
+\begin{lemma}[半空间上的偶延拓]
+    设$u\in W^{1,p}(\mathbb{R}_+^N)$，其中
+    $\mathbb{R}_+^N=\{x_N>0\}$.
+    定义
+    \begin{equation*}
+        \widetilde u(x',x_N)=u(x',|x_N|).
+    \end{equation*}
+    则$\widetilde u\in W^{1,p}(\mathbb{R}^N)$，且
+    \begin{equation*}
+        \|\widetilde u\|_{W^{1,p}(\mathbb{R}^N)}
+        \le 2^{1/p}\|u\|_{W^{1,p}(\mathbb{R}_+^N)}
+    \end{equation*}
+    （$p=\infty$时作相应理解）.
+\end{lemma}
+
+\begin{proof}
+    对切向变量$x_1,\ldots,x_{N-1}$，弱偏导数作偶延拓；
+    对法向变量$x_N$，弱偏导数作奇延拓.
+    分别代入弱导数定义即可验证.
+\end{proof}
+
+\begin{remarkbox}
+    \textbf{延拓定理的证明思路：}
+    先用局部坐标把边界拉平，
+    在半空间上作反射延拓，
+    再把函数送回原坐标.
+    最后利用单位分解把有限个局部延拓拼接起来.
+    因此证明的三个核心工具是：边界拉平、反射、单位分解.
+\end{remarkbox}
+
+\begin{corollary}[整体光滑逼近]
+    设$\Omega$具有$C^1$边界，$1\le p<\infty$.
+    则存在$u_n\in C_c^\infty(\mathbb{R}^N)$，使得
+    \begin{equation*}
+        u_n|_\Omega\longrightarrow u
+        \quad\text{于 }W^{1,p}(\Omega).
+    \end{equation*}
+\end{corollary}
+
+\begin{proof}
+    先用延拓算子把$u$变成$Pu\in W^{1,p}(\mathbb{R}^N)$，
+    再对$Pu$作磨光与截断.
+\end{proof}
+
+\begin{remarkbox}
+    任意开集不一定存在这样的有界延拓算子.
+    边界正则性保证反射后的导数仍然可控；
+    如果边界有过尖的尖点或极不规则的裂缝，
+    这一过程可能失败.
+\end{remarkbox}
+
+
+\NoteSection{3}{Sobolev不等式与紧嵌入}
+\sectionmark{9.3\quad Sobolev不等式与紧嵌入}
+
+一维中，$W^{1,p}(I)$对所有$p\ge1$都嵌入$L^\infty(I)$.
+在$N$维中，结论由$p$和$N$的大小关系决定.
+
+当$1\le p<N$时，定义Sobolev临界指数
+\begin{equation*}
+    p^*=\frac{Np}{N-p},
+    \qquad
+    \frac{1}{p^*}=\frac{1}{p}-\frac{1}{N}.
+\end{equation*}
+
+\begin{theorem}[Sobolev--Gagliardo--Nirenberg不等式]
+    设$1\le p<N$.
+    则
+    \begin{equation*}
+        W^{1,p}(\mathbb{R}^N)\hookrightarrow L^{p^*}(\mathbb{R}^N),
+    \end{equation*}
+    且存在只依赖于$p,N$的常数$C$，使得
+    \begin{equation*}
+        \|u\|_{L^{p^*}(\mathbb{R}^N)}
+        \le C\|\nabla u\|_{L^p(\mathbb{R}^N)}.
+    \end{equation*}
+\end{theorem}
+
+\begin{remarkbox}
+    \textbf{为什么指数必须是$p^*$：}
+    对$u_\lambda(x)=u(\lambda x)$，有
+    \begin{equation*}
+        \|u_\lambda\|_{L^q}
+        =\lambda^{-N/q}\|u\|_{L^q},
+        \qquad
+        \|\nabla u_\lambda\|_{L^p}
+        =\lambda^{1-N/p}\|\nabla u\|_{L^p}.
+    \end{equation*}
+    若不等式$\|u\|_q\le C\|\nabla u\|_p$对所有缩放都成立，
+    两边的缩放次数必须相同，因而
+    $1/q=1/p-1/N$.
+    这说明临界指数来自维数与缩放，而不是证明技巧.
+\end{remarkbox}
+
+\begin{proof}[证明思路]
+    当$p=1$时，分别沿每个坐标方向使用一维微积分公式，
+    再用Hölder不等式把各方向的估计组合起来.
+    当$1<p<N$时，对$|u|^{m-1}u$应用$p=1$的结论，
+    选择合适的$m$后得到$p^*$.
+    最后利用$C_c^\infty(\mathbb{R}^N)$在$W^{1,p}$中的稠密性推广.
+\end{proof}
+
+\begin{corollary}[整个空间上的三种情形]
+    \begin{enumerate}
+        \item 若$1\le p<N$，则
+        \begin{equation*}
+            W^{1,p}(\mathbb{R}^N)\hookrightarrow L^q(\mathbb{R}^N),
+            \qquad p\le q\le p^*.
+        \end{equation*}
+        \item 若$p=N$，则
+        \begin{equation*}
+            W^{1,N}(\mathbb{R}^N)\hookrightarrow L^q(\mathbb{R}^N),
+            \qquad N\le q<\infty.
+        \end{equation*}
+        \item 若$p>N$，则
+        \begin{equation*}
+            W^{1,p}(\mathbb{R}^N)\hookrightarrow L^\infty(\mathbb{R}^N).
+        \end{equation*}
+    \end{enumerate}
+\end{corollary}
+
+\begin{theorem}[Morrey不等式]
+    设$p>N$，令$\alpha=1-N/p$.
+    每个$u\in W^{1,p}(\mathbb{R}^N)$都有Hölder连续代表元，且
+    \begin{equation*}
+        |u(x)-u(y)|
+        \le C|x-y|^\alpha\|\nabla u\|_{L^p(\mathbb{R}^N)}.
+    \end{equation*}
+\end{theorem}
+
+\begin{corollary}[高阶Sobolev嵌入]
+    设$m\ge1$，$1\le p<\infty$.
+    \begin{enumerate}
+        \item 若$\dfrac1p-\dfrac mN>0$，令
+        $\dfrac1q=\dfrac1p-\dfrac mN$，则
+        \begin{equation*}
+            W^{m,p}(\mathbb{R}^N)\hookrightarrow L^q(\mathbb{R}^N).
+        \end{equation*}
+        \item 若$\dfrac1p-\dfrac mN=0$，则
+        $W^{m,p}(\mathbb{R}^N)$嵌入每个有限指数的$L^q$.
+        \item 若$m-N/p>0$且不是整数，令
+        \begin{equation*}
+            k=\lfloor m-N/p\rfloor,
+            \qquad \theta=m-N/p-k.
+        \end{equation*}
+        则$W^{m,p}$中的函数有$C^k$代表元，
+        且$k$阶导数是$\theta$次Hölder连续的.
+    \end{enumerate}
+\end{corollary}
+
+这些结论由一阶Sobolev嵌入反复应用得到.
+在有界光滑区域上，先使用高阶延拓或逐阶应用区域上的一阶嵌入，
+可得到相应结论.
+
+这是一维“$W^{1,p}$函数有连续代表元”的多维版本，
+但它要求$p>N$.
+当$p\le N$时，一般不能期待连续性.
+
+\begin{example}[临界情形不嵌入$L^\infty$]
+    设$N\ge2$，$\Omega=B(0,1/2)$，并令
+    \begin{equation*}
+        u(x)=\left(\log\frac{1}{|x|}\right)^\beta,
+        \qquad 0<\beta<1-\frac1N.
+    \end{equation*}
+    可以验证$u\in W^{1,N}(\Omega)$，
+    但$u(x)\to\infty$当$x\to0$.
+    因而$p=N$时只能嵌入所有有限指数的$L^q$，
+    不能把$q=\infty$也包括进去.
+\end{example}
+
+\begin{corollary}[有界光滑区域上的Sobolev嵌入]
+    设$\Omega$有界且具有$C^1$边界.
+    \begin{enumerate}
+        \item 若$p<N$，则
+        $W^{1,p}(\Omega)\hookrightarrow L^{p^*}(\Omega)$；
+        \item 若$p=N$，则
+        $W^{1,N}(\Omega)\hookrightarrow L^q(\Omega)$对每个$q<\infty$成立；
+        \item 若$p>N$，则
+        $W^{1,p}(\Omega)\hookrightarrow C(\overline\Omega)$，
+        并有指数$\alpha=1-N/p$的Hölder估计.
+    \end{enumerate}
+\end{corollary}
+
+\begin{proof}
+    先把$u$有界延拓到$\mathbb{R}^N$，
+    再应用整个空间上的Sobolev不等式或Morrey不等式.
+\end{proof}
+
+\begin{theorem}[Rellich--Kondrachov紧嵌入]
+    设$\Omega$有界且具有$C^1$边界.
+    则有下列紧嵌入：
+    \begin{enumerate}
+        \item 若$p<N$，则
+        \begin{equation*}
+            W^{1,p}(\Omega)\hookrightarrow L^q(\Omega),
+            \qquad 1\le q<p^*;
+        \end{equation*}
+        \item 若$p=N$，则
+        \begin{equation*}
+            W^{1,N}(\Omega)\hookrightarrow L^q(\Omega),
+            \qquad 1\le q<\infty;
+        \end{equation*}
+        \item 若$p>N$，则
+        \begin{equation*}
+            W^{1,p}(\Omega)\hookrightarrow C(\overline\Omega).
+        \end{equation*}
+    \end{enumerate}
+    特别地，对所有$1\le p\le\infty$，
+    $W^{1,p}(\Omega)\hookrightarrow L^p(\Omega)$都是紧嵌入.
+\end{theorem}
+
+\begin{remarkbox}
+    连续嵌入只说明范数有控制；
+    紧嵌入进一步说明每个有界序列都能抽出强收敛子列.
+    在椭圆方程中，紧嵌入把弱收敛提升为强收敛，
+    也是把问题转化为紧算子问题的关键.
+\end{remarkbox}
+
+\begin{example}[临界指数处为什么不紧]
+    设$p<N$，取$x_0\in\Omega$和
+    $\phi\in C_c^\infty(B(0,1))$，定义
+    \begin{equation*}
+        u_k(x)=k^{(N-p)/p}\phi(k(x-x_0)).
+    \end{equation*}
+    这列函数越来越集中在$x_0$附近，
+    其$W^{1,p}$范数有界，$L^{p^*}$范数却保持不变.
+    它几乎处处趋于$0$，但不在$L^{p^*}$中强收敛到$0$.
+    因此临界嵌入
+    $W^{1,p}(\Omega)\hookrightarrow L^{p^*}(\Omega)$一般不是紧的.
+\end{example}
+
+\begin{example}[区域有界条件的必要性]
+    在$\mathbb{R}^N$上固定非零$\phi\in C_c^\infty$，令
+    $u_k(x)=\phi(x-ke_1)$.
+    其$W^{1,p}$范数不变，
+    但函数整体不断向远处平移，
+    因而在$L^p(\mathbb{R}^N)$中没有强收敛子列.
+\end{example}
+
+
+\NoteSection{4}{零边界空间与Poincare不等式}
+\sectionmark{9.4\quad 零边界空间与Poincare不等式}
+
+\begin{definition}[零边界Sobolev空间]
+    设$1\le p<\infty$，定义
+    \begin{equation*}
+        W_0^{1,p}(\Omega)
+        =\overline{C_c^\infty(\Omega)}^{\,W^{1,p}(\Omega)},
+        \qquad H_0^1(\Omega)=W_0^{1,2}(\Omega).
+    \end{equation*}
+\end{definition}
+
+定义中的“$0$”表示齐次Dirichlet边界条件.
+但是$W^{1,p}$函数只按几乎处处相等来识别，
+而$\partial\Omega$通常是零测集，
+所以不能直接把“$u=0$于边界上”理解为普通的逐点取值.
+
+\begin{theorem}[连续代表元下的零边界刻画]
+    设$\Omega$具有$C^1$边界，
+    $u\in W^{1,p}(\Omega)\cap C(\overline\Omega)$，$1\le p<\infty$.
+    则
+    \begin{equation*}
+        u\in W_0^{1,p}(\Omega)
+        \quad\Longleftrightarrow\quad
+        u=0\text{ 于 }\partial\Omega.
+    \end{equation*}
+\end{theorem}
+
+\begin{proof}[证明思路]
+    若$u$在边界为$0$，
+    用一维中相同的截断函数把$|u|$很小的部分压成$0$，
+    得到支集紧含于$\Omega$的Sobolev函数，
+    再用光滑函数逼近.
+
+    反过来，若$u_n\in C_c^\infty(\Omega)$在$W^{1,p}$中趋于$u$，
+    就在局部坐标中把边界拉平，
+    沿法向方向使用一维基本定理，
+    从而证明$u$的边界值为$0$.
+\end{proof}
+
+\begin{proposition}[零延拓刻画]
+    设$\Omega$具有$C^1$边界，$1<p<\infty$，
+    并令
+    \begin{equation*}
+        \overline u(x)=\begin{cases}
+            u(x),&x\in\Omega,\\
+            0,&x\notin\Omega.
+        \end{cases}
+    \end{equation*}
+    则
+    \begin{equation*}
+        u\in W_0^{1,p}(\Omega)
+        \quad\Longleftrightarrow\quad
+        \overline u\in W^{1,p}(\mathbb{R}^N),
+    \end{equation*}
+    且此时$\nabla\overline u$就是$\nabla u$的零延拓.
+\end{proposition}
+
+\begin{remarkbox}
+    一般的$u\in W^{1,p}(\Omega)$不能直接零延拓.
+    如果$u$在边界不为$0$，
+    零延拓会在边界产生跳跃，
+    分布导数中会出现集中在边界上的项.
+    这正是$W_0^{1,p}$与$W^{1,p}$的本质区别.
+\end{remarkbox}
+
+\begin{theorem}[Poincare不等式]
+    设$\Omega$是有界开集，$1\le p<\infty$.
+    则存在常数$C=C(\Omega,p)$，使得
+    \begin{equation*}
+        \|u\|_{L^p(\Omega)}
+        \le C\|\nabla u\|_{L^p(\Omega)},
+        \qquad \forall u\in W_0^{1,p}(\Omega).
+    \end{equation*}
+    因而$\|\nabla u\|_{L^p}$是$W_0^{1,p}(\Omega)$上的范数，
+    并且与$W^{1,p}$范数等价.
+\end{theorem}
+
+\begin{proof}[反证法的证明思路]
+    若结论不成立，可取$u_n\in W_0^{1,p}(\Omega)$满足
+    \begin{equation*}
+        \|u_n\|_{L^p}=1,
+        \qquad \|\nabla u_n\|_{L^p}\longrightarrow0.
+    \end{equation*}
+    由$W_0^{1,p}(\Omega)\hookrightarrow L^p(\Omega)$的紧性，
+    可抽取子列，使$u_n\to u$于$L^p$.
+    把$u$零延拓到$\mathbb{R}^N$，则零延拓的梯度为$0$，
+    所以它在$\mathbb{R}^N$上几乎处处为常数.
+    它又在$\Omega$外为$0$，故只能恒为$0$，
+    这与$\|u\|_{L^p}=1$矛盾.
+\end{proof}
+
+\begin{example}[为什么要排除常数函数]
+    在$W^{1,p}(\Omega)$上，非零常数函数满足$\nabla u=0$，
+    但$\|u\|_{L^p}>0$.
+    因此Poincare不等式不能对整个$W^{1,p}(\Omega)$成立.
+    零边界条件正好消除了这些常数函数.
+\end{example}
+
+\begin{definition}[负阶Sobolev空间]
+    设$1<p<\infty$，$p'=p/(p-1)$.
+    定义
+    \begin{equation*}
+        W^{-1,p'}(\Omega)=\bigl(W_0^{1,p}(\Omega)\bigr)^*,
+        \qquad H^{-1}(\Omega)=\bigl(H_0^1(\Omega)\bigr)^*.
+    \end{equation*}
+\end{definition}
+
+每个$F\in W^{-1,p'}(\Omega)$都可以写成
+\begin{equation*}
+    \langle F,v\rangle
+    =\int_\Omega f_0v
+    +\sum_{i=1}^N\int_\Omega f_i\partial_i v,
+    \qquad f_i\in L^{p'}(\Omega).
+\end{equation*}
+在分布意义下，这相当于
+\begin{equation*}
+    F=f_0-\sum_{i=1}^N\partial_i f_i.
+\end{equation*}
+这说明弱方程右端不一定非要是普通函数，
+也可以是某些分布.
+
+
+\NoteSection{5}{椭圆边值问题的变分形式}
+\sectionmark{9.5\quad 椭圆边值问题的变分形式}
+
+设$\Omega\subset\mathbb{R}^N$是有界开集.
+先考虑齐次Dirichlet问题
+\begin{equation*}
+    \begin{cases}
+        -\Delta u+u=f,&x\in\Omega,\\
+        u=0,&x\in\partial\Omega,
+    \end{cases}
+\end{equation*}
+其中
+\begin{equation*}
+    \Delta u=\sum_{i=1}^N\partial_{ii}u
+\end{equation*}
+是Laplacian算子.
+
+\begin{definition}[Dirichlet问题的弱解]
+    称$u\in H_0^1(\Omega)$为上述问题的弱解，
+    如果
+    \begin{equation*}
+        \int_\Omega\nabla u\cdot\nabla v
+        +\int_\Omega uv
+        =\int_\Omega fv,
+        \qquad \forall v\in H_0^1(\Omega).
+    \end{equation*}
+\end{definition}
+
+与一维完全相同，研究分为四步：
+
+\begin{enumerate}
+    \item 经典解通过Green公式得到弱形式；
+    \item 用Lax--Milgram定理证明弱解存在唯一；
+    \item 研究弱解是否具有更高正则性；
+    \item 当正则性足够高时，恢复原方程和边界条件.
+\end{enumerate}
+
+\begin{theorem}[齐次Dirichlet问题]
+    对每个$f\in L^2(\Omega)$，
+    存在唯一弱解$u\in H_0^1(\Omega)$.
+    而且$u$是泛函
+    \begin{equation*}
+        J(v)=\frac12\int_\Omega
+        \bigl(|\nabla v|^2+|v|^2\bigr)
+        -\int_\Omega fv
+    \end{equation*}
+    在$H_0^1(\Omega)$上的唯一极小点.
+\end{theorem}
+
+\begin{proof}
+    在$H_0^1(\Omega)$上定义
+    \begin{equation*}
+        a(u,v)=\int_\Omega\nabla u\cdot\nabla v+\int_\Omega uv,
+        \qquad
+        L(v)=\int_\Omega fv.
+    \end{equation*}
+    $a$连续且强迫，$L$连续，
+    因而Lax--Milgram定理给出唯一$u$满足$a(u,v)=L(v)$.
+    又因为$a$对称，弱解也等价于$J$的极小点.
+\end{proof}
+
+事实上，对方程$-\Delta u=f$，
+在$H_0^1(\Omega)$上也可用Poincare不等式证明
+$a(u,u)=\|\nabla u\|_2^2$强迫.
+
+\begin{example}[非齐次Dirichlet边界条件]
+    对问题
+    \begin{equation*}
+        -\Delta u+u=f\quad\text{于 }\Omega,
+        \qquad u=g\quad\text{于 }\partial\Omega,
+    \end{equation*}
+    先取一个$\widetilde g\in H^1(\Omega)$表示边界数据，
+    再令
+    \begin{equation*}
+        K=\widetilde g+H_0^1(\Omega).
+    \end{equation*}
+    弱解应在仿射空间$K$中寻找，
+    并只对$v\in H_0^1(\Omega)$检验.
+    等价地，令$w=u-\widetilde g\in H_0^1(\Omega)$，
+    把问题化为齐次边界条件.
+\end{example}
+
+\begin{definition}[一般二阶椭圆算子]
+    考虑散度型算子
+    \begin{equation*}
+        Lu=-\sum_{i,j=1}^N
+        \partial_j(a_{ij}(x)\partial_i u)+a_0(x)u.
+    \end{equation*}
+    称主部系数满足一致椭圆性，
+    如果存在$\alpha>0$，使得
+    \begin{equation*}
+        \sum_{i,j=1}^Na_{ij}(x)\xi_i\xi_j
+        \ge\alpha|\xi|^2,
+        \qquad \forall\xi\in\mathbb{R}^N,
+    \end{equation*}
+    对几乎处处的$x\in\Omega$成立.
+\end{definition}
+
+若$a_{ij},a_0\in L^\infty(\Omega)$，$a_0\ge0$，
+则相应双线性形式为
+\begin{equation*}
+    a(u,v)=\int_\Omega\sum_{i,j=1}^N
+    a_{ij}\partial_i u\partial_jv+\int_\Omega a_0uv.
+\end{equation*}
+一致椭圆性与Poincare不等式给出强迫性，
+所以齐次Dirichlet问题可由Lax--Milgram定理解决.
+若矩阵$(a_{ij})$对称，弱解还具有能量极小化解释.
+
+\begin{remarkbox}
+    若加入一阶项$\sum_i a_i\partial_i u$，
+    双线性形式一般不再对称，也未必强迫.
+    若能直接证明强迫性，仍可使用Lax--Milgram定理；
+    一般情况下则要给形式加上足够大的$\lambda\int uv$，
+    再利用紧嵌入和Fredholm二择一定理处理原问题.
+\end{remarkbox}
+
+\begin{theorem}[一般椭圆问题的Fredholm结构]
+    对具有有界系数并满足一致椭圆性的二阶Dirichlet问题，
+    齐次弱解空间是有限维的.
+    非齐次问题可解，当且仅当右端满足有限个正交条件.
+    特别地，如果齐次问题只有零解，
+    那么对每个$f\in L^2(\Omega)$，非齐次问题都有唯一弱解.
+\end{theorem}
+
+\begin{example}[齐次Neumann问题]
+    考虑
+    \begin{equation*}
+        \begin{cases}
+            -\Delta u+u=f,&x\in\Omega,\\
+            \dfrac{\partial u}{\partial n}=0,&x\in\partial\Omega.
+        \end{cases}
+    \end{equation*}
+    由于没有规定$u$的边界值，
+    弱解空间应取$H^1(\Omega)$而不是$H_0^1(\Omega)$.
+    弱形式为
+    \begin{equation*}
+        \int_\Omega\nabla u\cdot\nabla v+\int_\Omega uv
+        =\int_\Omega fv,
+        \qquad\forall v\in H^1(\Omega).
+    \end{equation*}
+    Lax--Milgram定理给出唯一弱解.
+    Neumann条件没有被另外写进函数空间，
+    而是在Green公式中作为自然边界条件出现.
+\end{example}
+
+\begin{example}[为什么纯Neumann问题需要相容条件]
+    若去掉零阶项，考虑
+    \begin{equation*}
+        -\Delta u=f,
+        \qquad \frac{\partial u}{\partial n}=0,
+    \end{equation*}
+    把$v\equiv1$代入弱形式会得到
+    \begin{equation*}
+        \int_\Omega f=0.
+    \end{equation*}
+    这是解存在的必要条件.
+    即使存在解，$u+C$仍然是解，故只能在相差常数的意义下唯一.
+    这说明方程中的$+u$同时消除了相容性障碍和常数核.
+\end{example}
+
+
+\NoteSection{6}{弱解的正则性}
+\sectionmark{9.6\quad 弱解的正则性}
+
+Lax--Milgram定理只给出$u\in H^1$.
+原方程却含有二阶导数，
+因此还要问：方程是否迫使弱解自动属于$H^2$，
+甚至更光滑？
+
+\begin{theorem}[Dirichlet问题的正则性]
+    设$\Omega$具有$C^2$边界且$\partial\Omega$有界，
+    $f\in L^2(\Omega)$，并且$u\in H_0^1(\Omega)$满足
+    \begin{equation*}
+        \int_\Omega\nabla u\cdot\nabla\varphi
+        +\int_\Omega u\varphi
+        =\int_\Omega f\varphi,
+        \qquad\forall\varphi\in H_0^1(\Omega).
+    \end{equation*}
+    则$u\in H^2(\Omega)$，并且
+    \begin{equation*}
+        \|u\|_{H^2(\Omega)}\le C\|f\|_{L^2(\Omega)}.
+    \end{equation*}
+    更一般地，若$\partial\Omega$为$C^{m+2}$，$f\in H^m(\Omega)$，则
+    \begin{equation*}
+        u\in H^{m+2}(\Omega),
+        \qquad
+        \|u\|_{H^{m+2}}\le C\|f\|_{H^m}.
+    \end{equation*}
+\end{theorem}
+
+\begin{theorem}[Neumann问题的正则性]
+    在相同的区域与右端条件下，
+    若$u\in H^1(\Omega)$满足Neumann问题的弱形式，
+    则同样有$u\in H^2(\Omega)$；
+    更高阶正则性结论也相同.
+\end{theorem}
+
+\begin{remarkbox}
+    方程给出的只是
+    $\Delta u=\sum_i\partial_{ii}u\in L^2$，
+    定理却推出每个二阶偏导数$\partial_{ij}u$都属于$L^2$.
+    这是椭圆性的力量：各方向的二阶导数被主部统一控制.
+\end{remarkbox}
+
+\begin{proof}[差商法的核心步骤]
+    先考虑$\Omega=\mathbb{R}^N$.
+    对$h\ne0$定义差商
+    \begin{equation*}
+        D_hu(x)=\frac{u(x+h)-u(x)}{|h|}.
+    \end{equation*}
+    在弱方程中取
+    $\varphi=D_{-h}(D_hu)$，得到
+    \begin{equation*}
+        \|D_hu\|_{H^1}\le\|f\|_{L^2}.
+    \end{equation*}
+    这个估计与$h$无关.
+    由差商判别可知每个$\partial_i u\in H^1$，
+    因而$u\in H^2$.
+
+    对半空间，只能先沿与边界平行的方向作平移，
+    从而控制所有切向二阶导数；
+    最后利用方程本身解出法向二阶导数.
+
+    对一般$C^2$区域，
+    先用单位分解处理内部区域，
+    再用局部坐标把边界拉平，
+    把问题化为半空间上的一致椭圆方程.
+\end{proof}
+
+\begin{corollary}[内部正则性]
+    设$u\in H^1_{\mathrm{loc}}(\Omega)$且
+    \begin{equation*}
+        -\Delta u+u=f
+    \end{equation*}
+    在分布意义下成立.
+    若$f\in H^m_{\mathrm{loc}}(\Omega)$，则
+    $u\in H^{m+2}_{\mathrm{loc}}(\Omega)$.
+    特别地，若$f\in C^\infty(\Omega)$，则
+    $u\in C^\infty(\Omega)$.
+\end{corollary}
+
+\begin{remarkbox}
+    $u$在某点的数值受到整个区域中$f$的影响，
+    但$u$在某个内部区域是否光滑，
+    只取决于$f$在该区域附近是否光滑.
+    这就是椭圆方程正则性的局部性.
+\end{remarkbox}
+
+\begin{example}[边界正则性条件不能随意删除]
+    在平面中考虑一个内角为$3\pi/2$的凹角区域.
+    极坐标函数
+    \begin{equation*}
+        u(r,\theta)=r^{2/3}\sin\frac{2\theta}{3}
+    \end{equation*}
+    在角域内部调和，并在角的两条边上为$0$.
+    它属于$H^1$，但二阶导数在角点附近不可平方积分，
+    因而一般不属于$H^2$.
+    配合一个径向截断函数可得到右端$f\in L^2$的有界区域例子.
+    这说明全局$H^2$正则性确实依赖边界的光滑程度；
+    内部正则性则不受角点影响.
+\end{example}
+
+
+\NoteSection{7}{最大值原理}
+\sectionmark{9.7\quad 最大值原理}
+
+最大值原理把微分方程的符号信息转化为解的点态估计.
+在弱解框架中，不能直接在最大值点计算二阶导数，
+而要用截断函数作为测试函数.
+
+\begin{theorem}[Dirichlet问题的最大值原理]
+    设$f\in L^2(\Omega)$，
+    $u\in H^1(\Omega)\cap C(\overline\Omega)$满足
+    \begin{equation*}
+        \int_\Omega\nabla u\cdot\nabla\varphi
+        +\int_\Omega u\varphi
+        =\int_\Omega f\varphi,
+        \qquad\forall\varphi\in H_0^1(\Omega).
+    \end{equation*}
+    则对所有$x\in\Omega$，
+    \begin{equation*}
+        \min\left\{\inf_{\partial\Omega}u,
+        \operatorname*{ess\,inf}_\Omega f\right\}
+        \le u(x)
+        \le
+        \max\left\{\sup_{\partial\Omega}u,
+        \operatorname*{ess\,sup}_\Omega f\right\}.
+    \end{equation*}
+\end{theorem}
+
+\begin{proof}[截断法]
+    只证上界.
+    令
+    \begin{equation*}
+        K=\max\left\{\sup_{\partial\Omega}u,
+        \operatorname*{ess\,sup}_\Omega f\right\},
+        \qquad v=(u-K)^+.
+    \end{equation*}
+    由复合函数求导法则，$v\in H_0^1(\Omega)$，
+    并且$\nabla v=\nabla u$于集合$\{u>K\}$上.
+    把$v$代入弱形式，得到
+    \begin{equation*}
+        \int_{\{u>K\}}|\nabla u|^2
+        +\int_{\{u>K\}}(u-f)(u-K)=0.
+    \end{equation*}
+    两项都非负，因此$v=0$，即$u\le K$.
+    对$-u$应用同样论证得到下界.
+\end{proof}
+
+\begin{corollary}
+    在上述条件下：
+    \begin{enumerate}
+        \item 若$u\ge0$于$\partial\Omega$且$f\ge0$于$\Omega$，
+        则$u\ge0$于$\Omega$；
+        \item 若$u=0$于$\partial\Omega$，则
+        \begin{equation*}
+            \|u\|_{L^\infty(\Omega)}
+            \le\|f\|_{L^\infty(\Omega)};
+        \end{equation*}
+        \item 若$f=0$，则
+        \begin{equation*}
+            \|u\|_{L^\infty(\Omega)}
+            \le\|u\|_{L^\infty(\partial\Omega)}.
+        \end{equation*}
+    \end{enumerate}
+\end{corollary}
+
+\begin{proposition}[Neumann问题的最大值原理]
+    若$u\in H^1(\Omega)$满足
+    \begin{equation*}
+        \int_\Omega\nabla u\cdot\nabla\varphi
+        +\int_\Omega u\varphi
+        =\int_\Omega f\varphi,
+        \qquad\forall\varphi\in H^1(\Omega),
+    \end{equation*}
+    则几乎处处有
+    \begin{equation*}
+        \operatorname*{ess\,inf}_\Omega f
+        \le u
+        \le\operatorname*{ess\,sup}_\Omega f.
+    \end{equation*}
+\end{proposition}
+
+\begin{example}[零阶项符号的重要性]
+    设$\lambda_1$是$-\Delta$的第一Dirichlet特征值，
+    取相应的非负特征函数$e_1$；
+    它在某个连通分支内部严格为正.
+    则
+    \begin{equation*}
+        -\Delta e_1-\lambda_1e_1=0,
+        \qquad e_1|_{\partial\Omega}=0,
+    \end{equation*}
+    但$e_1$在内部为正.
+    因此若零阶系数为负，
+    最大值原理可能失效.
+    定理中$+u$或一般算子中$a_0\ge0$的条件具有实质作用.
+\end{example}
+
+
+\NoteSection{8}{特征函数与谱分解}
+\sectionmark{9.8\quad 特征函数与谱分解}
+
+设$\Omega$是有界开集.
+考虑Dirichlet特征值问题
+\begin{equation*}
+    \begin{cases}
+        -\Delta e=\lambda e,&x\in\Omega,\\
+        e=0,&x\in\partial\Omega.
+    \end{cases}
+\end{equation*}
+
+\begin{theorem}[Dirichlet Laplacian的谱分解]
+    存在$L^2(\Omega)$的一组Hilbert基$(e_n)_{n\ge1}$
+    以及实数列$(\lambda_n)_{n\ge1}$，使得
+    \begin{equation*}
+        0<\lambda_1\le\lambda_2\le\cdots,
+        \qquad \lambda_n\longrightarrow\infty,
+    \end{equation*}
+    并且
+    \begin{equation*}
+        e_n\in H_0^1(\Omega)\cap C^\infty(\Omega),
+        \qquad -\Delta e_n=\lambda_ne_n
+    \end{equation*}
+    在弱意义下成立.
+\end{theorem}
+
+\begin{proof}[证明思路]
+    对$f\in L^2(\Omega)$，令$Tf=u$，其中$u\in H_0^1(\Omega)$是
+    \begin{equation*}
+        \int_\Omega\nabla u\cdot\nabla\varphi
+        =\int_\Omega f\varphi,
+        \qquad\forall\varphi\in H_0^1(\Omega)
+    \end{equation*}
+    的唯一解.
+    Poincare不等式保证$T$有定义且有界.
+    由于$H_0^1(\Omega)\hookrightarrow L^2(\Omega)$紧嵌入，
+    $T:L^2\to L^2$是紧算子；
+    由双线性形式的对称性，$T$还是自伴正算子.
+
+    对紧自伴算子应用谱定理，
+    得到特征值$\mu_n>0$且$\mu_n\to0$，
+    以及$L^2$的标准正交特征函数基$e_n$.
+    令$\lambda_n=1/\mu_n$，便得到
+    $-\Delta e_n=\lambda_ne_n$.
+    最后反复使用内部正则性得到$e_n\in C^\infty(\Omega)$.
+\end{proof}
+
+若$u\in L^2(\Omega)$，则可展开为
+\begin{equation*}
+    u=\sum_{n=1}^\infty (u,e_n)_{L^2}e_n
+    \quad\text{于 }L^2(\Omega).
+\end{equation*}
+若$u\in H_0^1(\Omega)$，则还有能量恒等式
+\begin{equation*}
+    \int_\Omega|\nabla u|^2
+    =\sum_{n=1}^\infty\lambda_n|(u,e_n)_{L^2}|^2.
+\end{equation*}
+因此$(e_n/\sqrt{\lambda_n})$是
+$H_0^1(\Omega)$在内积
+$\int_\Omega\nabla u\cdot\nabla v$下的一组Hilbert基.
+
+\begin{example}[矩形区域]
+    对$\Omega=(0,\pi)^N$，特征函数可以显式写成
+    \begin{equation*}
+        e_k(x)=C_k\prod_{j=1}^N\sin(k_jx_j),
+        \qquad k=(k_1,\ldots,k_N)\in\mathbb{N}^N,
+    \end{equation*}
+    相应特征值为
+    \begin{equation*}
+        \lambda_k=k_1^2+\cdots+k_N^2.
+    \end{equation*}
+    这就是多维Fourier正弦级数.
+\end{example}
+
+\begin{example}[有界性的必要性]
+    在$\mathbb{R}^N$上，
+    $H^1(\mathbb{R}^N)\hookrightarrow L^2(\mathbb{R}^N)$不是紧嵌入，
+    Laplacian也不再具有由离散特征值组成的谱.
+    此时更自然的工具是Fourier变换，
+    谱表现为连续变量$|\xi|^2$.
+\end{example}
+
+\begin{remarkbox}
+    本章的逻辑链条可以概括为：
+    \begin{equation*}
+        \text{弱偏导数}
+        \Longrightarrow \text{Sobolev空间}
+        \Longrightarrow \text{嵌入与紧性}
+        \Longrightarrow \text{弱解存在性}
+        \Longrightarrow \text{正则性与谱分解}.
+    \end{equation*}
+    其中，延拓算子把区域上的问题转移到整个空间，
+    Poincare不等式提供强迫性，
+    Rellich--Kondrachov定理提供紧性，
+    差商法负责恢复弱解的高阶导数.
+\end{remarkbox}

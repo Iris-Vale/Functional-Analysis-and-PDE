@@ -12,8 +12,10 @@ Haim Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equat
 - 第五章：Hilbert 空间、Gelfand 三元组、Lax--Milgram 定理与标准正交基；
 - 第六章：紧算子、Riesz--Fredholm 理论、紧算子的谱与紧自伴算子的谱分解；
 - 第七章：极大单调算子、预解式、Yosida 近似与 Hille--Yosida 定理；
-- 第八章：一维 Sobolev 空间、弱导数、$W_0^{1,p}$、齐次 Dirichlet 问题及其他边值问题的变分形式。
+- 第八章：一维 Sobolev 空间、弱导数、$W_0^{1,p}$、齐次 Dirichlet 问题及其他边值问题的变分形式；
+- 第九章：多维 Sobolev 空间、延拓算子、Sobolev 嵌入与紧嵌入、零边界空间、椭圆边值问题的弱形式、正则性、最大值原理及谱分解。
 
-最近更新：第八章 Sobolev 空间与一维边值问题。
+最近更新：第九章多维 Sobolev 空间与椭圆边值问题。
 
 最新版 PDF 可在仓库的 [Releases](https://github.com/Iris-Vale/Functional-Analysis-and-PDE/releases/latest) 页面下载。
+

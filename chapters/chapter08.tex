@@ -651,6 +651,142 @@ $u'(0) = u'(1) = 0$，
             u(x) \to 0 ~ (|x| \to \infty)
         \end{cases*}
     \end{equation*}
-
-
 \end{example}
+
+此时“经典解就是弱解”并不是显然的，
+因为不知道$u$是否属于$L^2(\mathbb{R})$.
+考虑变分形式方程：
+\begin{equation*}
+    \int_{\mathbb{R}} u'v' 
+    + \int_{\mathbb{R}} uv 
+    = \int_{\mathbb{R}} fv
+\end{equation*}
+
+我们去证$u \in H^1(\mathbb{R})$.
+技巧是对$\mathbb{R}$做截断.
+任意给定截断函数$\zeta \in C_c^{\infty} (\mathbb{R})$，
+满足$0 \le \zeta \le 1$，
+且：
+\begin{equation*}
+    \zeta (x) = 
+    \begin{cases*}
+        1 ,\quad |x| < 1 \\
+        0 , \quad |x| \ge 2
+    \end{cases*}
+\end{equation*}
+
+再定义截断函数序列：
+\begin{equation*}
+    \zeta_n (x) = \zeta (\frac{x}{n})
+\end{equation*}
+
+我们的目标是证明$u$的$H^1$范数有界
+$\int_\mathbb{R} (u^2 + u'^2) < \infty$，
+即$\lim\limits_{n \to \infty} \int_\mathbb{R} \zeta_n (u^2 + u'^2) < \infty$.
+为此，
+用$\zeta_n u$作为$v$代入变分形式的方程：
+\begin{equation*}
+    \int_{\mathbb{R}} u' (\zeta_n u' + \zeta_n' u)
+    + \int_{\mathbb{R}} \zeta_n  u^2 
+    = \int_{\mathbb{R}} f \zeta_n u
+\end{equation*}
+
+然后进行整理，
+凑出$\int_\mathbb{R} \zeta_n (u^2 + u'^2)$的表达式：
+\begin{align*}
+    \int_\mathbb{R} \zeta_n (u^2 + u'^2) &= \int_{\mathbb{R}} f \zeta_n u - \int_{\mathbb{R}} \zeta_n ' uu'
+    = \int_{\mathbb{R}} f \zeta_n u + \frac{1}{2} \int_{\mathbb{R}} u^2 \zeta_n '' \\
+    &\le \frac{1}{2} \int_{\mathbb{R}} \zeta_n u^2 +  
+    \frac{1}{2} \int_{\mathbb{R}} \zeta_n f^2 + 
+    \frac{\max_{\mathbb{R}} |\zeta_n ''|}{2n^2} \int_{n < |x| < 2n} u^2 
+\end{align*}
+
+整理后得到：
+\begin{align*}
+    \frac{1}{2} \int_\mathbb{R} \zeta_n (u^2 + u'^2)
+    \le \frac{1}{2} \int_\mathbb{R} \zeta_n u^2 + \int_\mathbb{R} \zeta_n u'^2
+    &= \frac{1}{2} \int_{\mathbb{R}} \zeta_n f^2 + 
+    \frac{\max_{\mathbb{R}} |\zeta_n ''|}{2n^2} \int_{n < |x| < 2n} u^2 \\
+    &\le \frac{1}{2} \left\| f \right\|_{L^2}
+    + \frac{\max_{\mathbb{R}} |\zeta_n ''|}{2n^2} \int_{n < |x| < 2n} u^2 \\
+    &\to \frac{1}{2} \left\| f \right\|_{L^2}
+\end{align*}
+
+序列存在上界，
+因此$\lim\limits_{n \to \infty} \int_\mathbb{R} \zeta_n (u^2 + u'^2) < \infty$.
+即$u \in H^1(\mathbb{R})$.
+由于任何经典解$u$也满足变分形式方程，
+它必然也是弱解.
+
+证明了经典解都是弱解之后，
+就可以利用Lax-Milgram定理完成后续步骤了.
+
+
+\NoteSection{6}{最大值原理}
+
+\begin{theorem}[最大值原理]
+    设$f \in L^2 (I)$，$I = (0,1)$.
+    $u \in H^2 (I)$是如下Dirichlet边值问题的弱解：
+    \begin{equation*}
+        \begin{cases*}
+            - u'' + u = f \\
+            u(0) = \alpha , u(1) = \beta
+        \end{cases*}
+    \end{equation*}
+
+    则对任意的$x \in I$有：
+    \begin{equation*}
+        \min \{ \alpha , \beta , \inf f \} 
+        \le u(x)
+        \le 
+        \max \{ \alpha , \beta , \sup f \} 
+    \end{equation*}
+\end{theorem}
+
+\begin{remarkbox}
+    \textbf{Remark}：
+    若$f \in C(\overline{I})$，
+    $u \in C^2 (\overline{I})$，
+    很容易理解为什么最大值原理成立.
+    设$x_0$是$u$在$\overline{I}$上的最大值点.
+    若$x_0 = 0$或$x_0 =1$，
+    结论显然成立.
+    否则，
+    $u'(x_0)= 0$，$u''(x_0) < 0$，
+    我们有：
+    $u(x_0) = f(x_0) + u''(x_0) \le f(x_0)$.
+\end{remarkbox}
+
+\begin{corollary}
+    在上述问题中：
+
+    (1)~若$u$在$\partial I$上满足$u \ge 0$，
+    且$f$在$I$上满足$f \ge 0$，
+    则$u \ge 0$.
+
+    (2)~若$u$在$\partial I$上满足$u = 0$，
+    且$f \in L^{\infty}(I)$，
+    则$\left\| u \right\|_{L^\infty(I)} \le \left\| f \right\|_{L^{\infty}(I)}$.
+
+    (3)~若$f$在$I$上满足$f = 0$，
+    则$\left\| u \right\|_{L^\infty(I)} \le \left\| u \right\|_{L^{\infty}(\partial I)}$.
+\end{corollary}
+
+对于Neumann边值问题，有类似的结论：
+
+\begin{proposition}
+    设$f \in L^2 (I)$，$I = (0,1)$.
+    $u \in H^2 (I)$是如下Neumann边值问题的弱解：
+    \begin{equation*}
+        \begin{cases*}
+            - u'' + u = f \\
+            u'(0) = u'(1) = 0
+        \end{cases*}
+    \end{equation*}
+
+    则对任意的$x \in \overline{I}$，
+    有：
+    \begin{equation*}
+        \inf_I f \le u(x) \le \sup_I f
+    \end{equation*}
+\end{proposition}

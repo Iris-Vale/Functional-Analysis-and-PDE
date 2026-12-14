@@ -30,10 +30,10 @@
 \definecolor{lemmatint}{RGB}{224,241,248}
 \definecolor{corollaryblue}{RGB}{65,94,151}
 \definecolor{corollarytint}{RGB}{233,239,250}
-\definecolor{definitionblue}{RGB}{39,75,128}
-\definecolor{definitiontint}{RGB}{241,246,253}
-\definecolor{exampleblue}{RGB}{48,112,151}
-\definecolor{exampletint}{RGB}{234,245,250}
+\definecolor{definitionblue}{RGB}{94,39,128}
+\definecolor{definitiontint}{RGB}{247,241,253}
+\definecolor{exampleblue}{RGB}{48,148,151}
+\definecolor{exampletint}{RGB}{234,250,248}
 \setstretch{1.25}
 \setlength{\parindent}{2em}
 \setlength{\parskip}{0.25em}
@@ -72,7 +72,6 @@
   \setcounter{section}{0}%
   \chapter*{#2}%
   \addcontentsline{toc}{chapter}{#2}%
-  \chaptermark{#2}%
 }
 \newcommand{\NoteSection}[2]{%
   \setcounter{section}{\numexpr#1-1\relax}%
@@ -80,7 +79,6 @@
   \setcounter{subsection}{0}%
   \section*{\thesection\quad #2}%
   \addcontentsline{toc}{section}{\texorpdfstring{\thesection\quad #2}{\thesection\space #2}}%
-  \sectionmark{\thesection\quad #2}%
 }
 
 % Statement environments share one chapter.section.item counter.
