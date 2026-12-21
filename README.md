@@ -22,7 +22,9 @@ Haim Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equat
 latexmk -xelatex Brezis_notes.tex
 ```
 
-最近更新：改用自动章节编号，并补充多维 Sobolev 空间与椭圆边值问题。
+最近更新：重写第 6 章的多维 Sobolev 空间部分，补充临界指数的缩放解释、
+延拓定理的构造思路、Rellich--Kondrachov 紧嵌入的典型反例，以及
+$W_0^{1,p}$ 的边界刻画与零延拓判别。
 
 最新版 PDF 可在仓库的 [Releases](https://github.com/Iris-Vale/Functional-Analysis-and-PDE/releases/latest) 页面下载。
 
