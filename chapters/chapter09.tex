@@ -595,7 +595,7 @@ $W^{1,p}(I)$可嵌入$L^\infty(I)$中，
 
 \begin{example}[齐次Dirichlet边值问题]
     设$\Omega\subset\mathbb{R}^N$是有界开集.
-    先考虑齐次Dirichlet问题
+    齐次Dirichlet问题：
     \begin{equation*}
     \begin{cases}
         -\Delta u+u=f,&x\in\Omega,\\
@@ -630,97 +630,112 @@ $W^{1,p}(I)$可嵌入$L^\infty(I)$中，
 
 \medskip
 
-\textbf{B. 弱解的存在唯一性.} 参考下述命题：
+\textbf{B. 弱解的存在唯一性.} 参考下述定理：
 
 
-\begin{theorem}[齐次Dirichlet问题]
-    对每个$f\in L^2(\Omega)$，
-    存在唯一弱解$u\in H_0^1(\Omega)$.
-    而且$u$是泛函
+\begin{theorem}[Dirichlet, Riemann, Poincaré, Hilbert定理]
+    对于上述齐次Dirichlet边值问题，
+    任意给定$f\in L^2(\Omega)$，
+    存在唯一弱解$u\in H_0^1(\Omega)$，
+    且$u$满足Dirichlet原理，
+    即$u$是泛函：
     \begin{equation*}
+        u =
         J(v)=\frac12\int_\Omega
         \bigl(|\nabla v|^2+|v|^2\bigr)
         -\int_\Omega fv
     \end{equation*}
-    在$H_0^1(\Omega)$上的唯一极小点.
+    在$H_0^1(\Omega)$上的唯一最小值点.
 \end{theorem}
 
 \begin{proof}
-    在$H_0^1(\Omega)$上定义
-    \begin{equation*}
-        a(u,v)=\int_\Omega\nabla u\cdot\nabla v+\int_\Omega uv,
-        \qquad
-        L(v)=\int_\Omega fv.
-    \end{equation*}
-    $a$连续且强迫，$L$连续，
-    因而Lax--Milgram定理给出唯一$u$满足$a(u,v)=L(v)$.
-    又因为$a$对称，弱解也等价于$J$的极小点.
+    直接应用Lax-Milgram定理.
 \end{proof}
 
-事实上，对方程$-\Delta u=f$，
-在$H_0^1(\Omega)$上也可用Poincare不等式证明
-$a(u,u)=\|\nabla u\|_2^2$强迫.
+\medskip
+
+\textbf{C. 弱解的正则性.} 见下一节.
+
+\medskip
+
+\textbf{D. 经典解的恢复.}
+设弱解$u \in H_0^1(\Omega) \cap C^2(\overline{\Omega})$，
+$\Omega$具有$C^1$边界.
+则$u$在$\partial \Omega$上为$0$.
+另外，
+\begin{equation*}
+    \int_{\Omega} (-\Delta u + u) v = \int_{\Omega} fv,
+    \qquad v \in C_c^1(\Omega)
+\end{equation*}
+
+因此$-\Delta u + u = f$在$\Omega$上几乎处处成立.
+而$u \in C^2(\Omega)$.
+因此等式严格成立，$u$是经典解.
 
 \begin{example}[非齐次Dirichlet边界条件]
-    对问题
+    设$\Omega \subset \mathbb{R}^N$是有界开集.
     \begin{equation*}
-        -\Delta u+u=f\quad\text{于 }\Omega,
-        \qquad u=g\quad\text{于 }\partial\Omega,
+    \begin{cases}
+        -\Delta u+u=f,&x\in\Omega,\\
+        u=g ,&x\in\partial\Omega,
+    \end{cases}
     \end{equation*}
-    先取一个$\widetilde g\in H^1(\Omega)$表示边界数据，
-    再令
-    \begin{equation*}
-        K=\widetilde g+H_0^1(\Omega).
-    \end{equation*}
-    弱解应在仿射空间$K$中寻找，
-    并只对$v\in H_0^1(\Omega)$检验.
-    等价地，令$w=u-\widetilde g\in H_0^1(\Omega)$，
-    把问题化为齐次边界条件.
+
+    这里$g$是定义在边界$\partial \Omega$上的函数.
 \end{example}
 
-\begin{definition}[一般二阶椭圆算子]
-    考虑散度型算子
-    \begin{equation*}
-        Lu=-\sum_{i,j=1}^N
-        \partial_j(a_{ij}(x)\partial_i u)+a_0(x)u.
-    \end{equation*}
-    称主部系数满足一致椭圆性，
-    如果存在$\alpha>0$，使得
+任取函数$\tilde{g} \in H^1{\Omega} \cap C(\overline{\Omega})$，
+满足$\partial \Omega$上$\tilde{g} = g$.
+考虑如下函数空间即可：
+\begin{equation*}
+    K = \{
+        v \in H^1(\Omega) : ~ v - \tilde{g} \in H_0^1(\Omega)
+    \}
+\end{equation*}
+
+
+\begin{example}[二阶椭圆型偏微分方程]
+    设$\Omega \subset \mathbb{R}^N$是有界开集.
+    $a_{ij} , a_0 \in C^1(\overline{\Omega})$是一组给定的函数，
+    满足一致椭圆性条件：
+
     \begin{equation*}
         \sum_{i,j=1}^Na_{ij}(x)\xi_i\xi_j
         \ge\alpha|\xi|^2,
-        \qquad \forall\xi\in\mathbb{R}^N,
+        \qquad \forall x \in \Omega, \forall\xi\in\mathbb{R}^N,
     \end{equation*}
-    对几乎处处的$x\in\Omega$成立.
-\end{definition}
 
-若$a_{ij},a_0\in L^\infty(\Omega)$，$a_0\ge0$，
-则相应双线性形式为
+    考虑问题：
+    \begin{equation*}
+        \begin{cases*}
+            - \sum_{i,j=1}^{N} \partial_j \left( a_ij \partial_i u \right)
+            +a_0 u = f , \quad x \in \Omega \\
+            u = 0 , \quad x \in \partial \Omega
+        \end{cases*}
+    \end{equation*}
+\end{example}
+
+则相应的双线性形式为
 \begin{equation*}
     a(u,v)=\int_\Omega\sum_{i,j=1}^N
     a_{ij}\partial_i u\partial_jv+\int_\Omega a_0uv.
 \end{equation*}
-一致椭圆性与Poincare不等式给出强迫性，
-所以齐次Dirichlet问题可由Lax--Milgram定理解决.
-若矩阵$(a_{ij})$对称，弱解还具有能量极小化解释.
 
-\begin{remarkbox}
-    若加入一阶项$\sum_i a_i\partial_i u$，
-    双线性形式一般不再对称，也未必强迫.
-    若能直接证明强迫性，仍可使用Lax--Milgram定理；
-    一般情况下则要给形式加上足够大的$\lambda\int uv$，
-    再利用紧嵌入和Fredholm二择一定理处理原问题.
-\end{remarkbox}
+若$a_0(x) \ge 0$，
+可以证明$a(\cdot , \cdot)$是强迫的.
+这可以由Poincare不等式得到：
+\begin{equation*}
+    a(u,u) =
+    \int_\Omega\sum_{i,j=1}^N
+    a_{ij}\partial_i u\partial_ju+\int_\Omega a_0u^2
+    \ge \alpha \left\| \nabla u \right\|^2
+    \ge \alpha C \left\| u \right\|^2_{H_{0}^1}
+\end{equation*}
 
-\begin{theorem}[一般椭圆问题的Fredholm结构]
-    对具有有界系数并满足一致椭圆性的二阶Dirichlet问题，
-    齐次弱解空间是有限维的.
-    非齐次问题可解，当且仅当右端满足有限个正交条件.
-    特别地，如果齐次问题只有零解，
-    那么对每个$f\in L^2(\Omega)$，非齐次问题都有唯一弱解.
-\end{theorem}
+若矩阵$(a_{ij})$对称，则双线性形式$a(u,v)$是对称的.
+可直接应用Lax-Milgram定理.
 
-\begin{example}[齐次Neumann问题]
+\begin{example}[齐次Neumann边值问题]
     考虑
     \begin{equation*}
         \begin{cases}
@@ -728,41 +743,67 @@ $a(u,u)=\|\nabla u\|_2^2$强迫.
             \dfrac{\partial u}{\partial n}=0,&x\in\partial\Omega.
         \end{cases}
     \end{equation*}
-    由于没有规定$u$的边界值，
-    弱解空间应取$H^1(\Omega)$而不是$H_0^1(\Omega)$.
-    弱形式为
-    \begin{equation*}
-        \int_\Omega\nabla u\cdot\nabla v+\int_\Omega uv
-        =\int_\Omega fv,
-        \qquad\forall v\in H^1(\Omega).
-    \end{equation*}
-    Lax--Milgram定理给出唯一弱解.
-    Neumann条件没有被另外写进函数空间，
-    而是在Green公式中作为自然边界条件出现.
 \end{example}
 
-\begin{example}[为什么纯Neumann问题需要相容条件]
-    若去掉零阶项，考虑
-    \begin{equation*}
-        -\Delta u=f,
-        \qquad \frac{\partial u}{\partial n}=0,
-    \end{equation*}
-    把$v\equiv1$代入弱形式会得到
-    \begin{equation*}
-        \int_\Omega f=0.
-    \end{equation*}
-    这是解存在的必要条件.
-    即使存在解，$u+C$仍然是解，故只能在相差常数的意义下唯一.
-    这说明方程中的$+u$同时消除了相容性障碍和常数核.
-\end{example}
+\textbf{A. 经典解都是弱解}
+
+由格林公式可知：
+\begin{equation*}
+    \int_{\Omega} (\Delta u) v
+    = \int_{\partial \Omega} \frac{\partial u}{\partial n} v \mathrm{d} \sigma
+    - \int_{\Omega} \nabla u \cdot \nabla v,
+    \quad u \in C^2 (\overline{\Omega}),
+    \quad v \in C^1 (\overline{\Omega})
+\end{equation*}
+
+若$u$是一个经典解，$u \in H^1 (\Omega)$，
+我们有：
+\begin{equation*}
+    \int_{\Omega} \nabla u \cdot \nabla v
+    + \int_{\Omega} uv = \int_{\Omega} fv ,\quad
+    v \in C^1 (\overline{\Omega})
+\end{equation*}
+
+该式也就对任意的$v \in H^1 (\Omega)$成立.
+
+\textbf{B. 弱解的存在唯一性.}
+
+直接应用Lax-Milgram定理即可.
+
+\textbf{C. 弱解的正则性.}见下一节.
+
+\textbf{D. 经典解的恢复}
+
+若$u \in C^2 (\Omega)$是弱解，
+则：
+\begin{equation*}
+    \int_{\Omega} (-\Delta u + u) v
+    + \int_{\partial \Omega} \frac{\partial u}{\partial n} v \mathrm{d}\sigma =
+    \int_{\Omega} fv,\quad v \in C^1 (\overline{\Omega})
+\end{equation*}
+
+取$v \in C_c^1(\Omega)$，
+可知$-\Delta u + u = f$对$x \in \Omega$成立.
+这样再回头看$v \in C^1 (\Omega)$的情形，
+就得到：
+\begin{equation*}
+    \int_{\partial \Omega} \frac{\partial u}{\partial n} v \delta \sigma = 0,
+    \quad v \in C^1 (\overline{\Omega})
+\end{equation*}
+
+即$\partial \Omega$上有$\dfrac{\partial u}{\partial n} = 0$.
+
+
 
 
 \section{弱解的正则性}
 
-Lax--Milgram定理只给出$u\in H^1$.
-原方程却含有二阶导数，
-因此还要问：方程是否迫使弱解自动属于$H^2$，
-甚至更光滑？
+以Dirichlet问题为例，
+我们已经知道弱解$u \in H_0^1 (\Omega)$存在唯一.
+但原方程中有$\Delta u$，
+我们自然要问弱解是否能求二阶弱导数，
+即$u$是否属于$H^2 (\Omega)$.
+
 
 \begin{theorem}[Dirichlet问题的正则性]
     设$\Omega$具有$C^2$边界且$\partial\Omega$有界，
@@ -785,44 +826,35 @@ Lax--Milgram定理只给出$u\in H^1$.
     \end{equation*}
 \end{theorem}
 
-\begin{theorem}[Neumann问题的正则性]
-    在相同的区域与右端条件下，
-    若$u\in H^1(\Omega)$满足Neumann问题的弱形式，
-    则同样有$u\in H^2(\Omega)$；
-    更高阶正则性结论也相同.
-\end{theorem}
-
 \begin{remarkbox}
-    方程给出的只是
-    $\Delta u=\sum_i\partial_{ii}u\in L^2$，
-    定理却推出每个二阶偏导数$\partial_{ij}u$都属于$L^2$.
-    这是椭圆性的力量：各方向的二阶导数被主部统一控制.
+    \textbf{Remark}：
+    定义$C^1$边界时，
+    我们利用$C^1$可逆映射把$\partial \Omega$贴到单位圆柱模板上.
+    $C^m$边界的定义类似，
+    只不过把映射$H \in C^1$改为$H \in C^m$.
 \end{remarkbox}
 
-\begin{proof}[差商法的核心步骤]
-    先考虑$\Omega=\mathbb{R}^N$.
-    对$h\ne0$定义差商
-    \begin{equation*}
-        D_hu(x)=\frac{u(x+h)-u(x)}{|h|}.
-    \end{equation*}
-    在弱方程中取
-    $\varphi=D_{-h}(D_hu)$，得到
-    \begin{equation*}
-        \|D_hu\|_{H^1}\le\|f\|_{L^2}.
-    \end{equation*}
-    这个估计与$h$无关.
-    由差商判别可知每个$\partial_i u\in H^1$，
-    因而$u\in H^2$.
+\begin{remarkbox}
+    \textbf{Remark}：
+    Neumann边值问题，
+    乃至一般的二阶椭圆型方程，
+    都有类似的正则性结论.
+    我们从椭圆型算子本身的特点来讨论一下原因.
+    通过方程，
+    我们可以直接看到$\Delta u = \partial_{11}u + \partial_{22}u + \cdots + \partial_{NN} u =  f - u \in L^2$.
+    但这并不足以说明$u \in H^2$.
+    因为无法直接说明单独拿出一个$\partial_{ii} u$是不是属于$L^2$.
+    一致椭圆性条件的作用是，
+    保证Laplace算子在各个方向上的作用方式相同，
+    没有特殊偏爱的方向.
+\end{remarkbox}
 
-    对半空间，只能先沿与边界平行的方向作平移，
-    从而控制所有切向二阶导数；
-    最后利用方程本身解出法向二阶导数.
+\medskip
 
-    对一般$C^2$区域，
-    先用单位分解处理内部区域，
-    再用局部坐标把边界拉平，
-    把问题化为半空间上的一致椭圆方程.
-\end{proof}
+注意在讨论正则性时，
+需要区分内部正则性与整体正则性.
+对于内部正则性（即考虑$\omega \Subset \Omega$），
+并不需要对$\partial \Omega$的光滑性做出限制.
 
 \begin{corollary}[内部正则性]
     设$u\in H^1_{\mathrm{loc}}(\Omega)$且
@@ -836,33 +868,9 @@ Lax--Milgram定理只给出$u\in H^1$.
     $u\in C^\infty(\Omega)$.
 \end{corollary}
 
-\begin{remarkbox}
-    $u$在某点的数值受到整个区域中$f$的影响，
-    但$u$在某个内部区域是否光滑，
-    只取决于$f$在该区域附近是否光滑.
-    这就是椭圆方程正则性的局部性.
-\end{remarkbox}
-
-\begin{example}[边界正则性条件不能随意删除]
-    在平面中考虑一个内角为$3\pi/2$的凹角区域.
-    极坐标函数
-    \begin{equation*}
-        u(r,\theta)=r^{2/3}\sin\frac{2\theta}{3}
-    \end{equation*}
-    在角域内部调和，并在角的两条边上为$0$.
-    它属于$H^1$，但二阶导数在角点附近不可平方积分，
-    因而一般不属于$H^2$.
-    配合一个径向截断函数可得到右端$f\in L^2$的有界区域例子.
-    这说明全局$H^2$正则性确实依赖边界的光滑程度；
-    内部正则性则不受角点影响.
-\end{example}
 
 
 \section{最大值原理}
-
-最大值原理把微分方程的符号信息转化为解的点态估计.
-在弱解框架中，不能直接在最大值点计算二阶导数，
-而要用截断函数作为测试函数.
 
 \begin{theorem}[Dirichlet问题的最大值原理]
     设$f\in L^2(\Omega)$，
@@ -884,42 +892,54 @@ Lax--Milgram定理只给出$u\in H^1$.
     \end{equation*}
 \end{theorem}
 
-\begin{proof}[截断法]
-    只证上界.
-    令
-    \begin{equation*}
-        K=\max\left\{\sup_{\partial\Omega}u,
-        \operatorname*{ess\,sup}_\Omega f\right\},
-        \qquad v=(u-K)^+.
-    \end{equation*}
-    由复合函数求导法则，$v\in H_0^1(\Omega)$，
-    并且$\nabla v=\nabla u$于集合$\{u>K\}$上.
-    把$v$代入弱形式，得到
-    \begin{equation*}
-        \int_{\{u>K\}}|\nabla u|^2
-        +\int_{\{u>K\}}(u-f)(u-K)=0.
-    \end{equation*}
-    两项都非负，因此$v=0$，即$u\le K$.
-    对$-u$应用同样论证得到下界.
-\end{proof}
-
 \begin{corollary}
     在上述条件下：
-    \begin{enumerate}
-        \item 若$u\ge0$于$\partial\Omega$且$f\ge0$于$\Omega$，
-        则$u\ge0$于$\Omega$；
-        \item 若$u=0$于$\partial\Omega$，则
-        \begin{equation*}
-            \|u\|_{L^\infty(\Omega)}
-            \le\|f\|_{L^\infty(\Omega)};
-        \end{equation*}
-        \item 若$f=0$，则
-        \begin{equation*}
-            \|u\|_{L^\infty(\Omega)}
-            \le\|u\|_{L^\infty(\partial\Omega)}.
-        \end{equation*}
-    \end{enumerate}
+
+    (1)~若$\partial\Omega$上
+    $u\ge0$，$\Omega$上$f\ge0$，
+    $u\ge 0$.
+    并且有$\left\| u \right\|_{L^{\infty}} \le \max
+    \{ \left\| u \right\|_{L^{\infty}}, \left\| f \right\|_{L^{\infty}} \}$.
+
+    (2)~若$\partial\Omega$上$u=0$，
+    则  $\|u\|_{L^\infty(\Omega)}
+            \le\|f\|_{L^\infty(\Omega)}$
+
+    (3)~若$\Omega$上$f=0$，则
+    $\|u\|_{L^\infty(\Omega)} \le
+    \|u\|_{L^\infty(\partial\Omega)}$.
 \end{corollary}
+
+\begin{proposition}
+    设函数$a_{ij} \in L^{\infty}$满足一致椭圆性条件，
+    $a_i , a_0 \in L^{\infty} (\Omega)$，
+    $a_0 \ge 0$，
+    $f \in L^2 (\Omega)$，
+    $u \in H^1(\Omega) \cap C(\overline{\Omega})$满足：
+    \begin{equation*}
+        \int_{\Omega} \sum_{i,j} a_{ij} \frac{\partial u}{\partial x_i} \frac{\partial \varphi}{\partial x_j}
+        + \int_{\Omega} \sum_i a_i \frac{\partial u}{\partial x_i} \varphi
+        + \int_{\Omega} a_0 u \varphi
+        = \int_{\Omega} f \varphi,
+        \quad \forall \varphi \in H_0^1 (\Omega)
+    \end{equation*}
+
+    有如下结论：
+
+    (1)~若$\partial \Omega$上$u \ge 0$，
+    $\Omega$上$f \ge 0$，
+    则$\Omega$上$u \ge 0$.
+
+    (2)~假设$a_0 = 0$，
+    $\Omega$有界.
+    若$\Omega$上$f \ge 0$，
+    则$\Omega$上$u \ge \operatorname*{ess\,sup}_{\partial \Omega} u$，
+
+    (3)~假设$a_0 = 0$，$\Omega$有界.
+    若$\Omega$上$f = 0$，
+    则$\Omega$上$\operatorname*{ess\,inf}_{\partial \Omega} u \le \operatorname*{ess\,sup }_{\partial \Omega} u$.
+
+\end{proposition}
 
 \begin{proposition}[Neumann问题的最大值原理]
     若$u\in H^1(\Omega)$满足
@@ -936,93 +956,3 @@ Lax--Milgram定理只给出$u\in H^1$.
         \le\operatorname*{ess\,sup}_\Omega f.
     \end{equation*}
 \end{proposition}
-
-\begin{example}[零阶项符号的重要性]
-    设$\lambda_1$是$-\Delta$的第一Dirichlet特征值，
-    取相应的非负特征函数$e_1$；
-    它在某个连通分支内部严格为正.
-    则
-    \begin{equation*}
-        -\Delta e_1-\lambda_1e_1=0,
-        \qquad e_1|_{\partial\Omega}=0,
-    \end{equation*}
-    但$e_1$在内部为正.
-    因此若零阶系数为负，
-    最大值原理可能失效.
-    定理中$+u$或一般算子中$a_0\ge0$的条件具有实质作用.
-\end{example}
-
-
-\section{特征函数与谱分解}
-
-设$\Omega$是有界开集.
-考虑Dirichlet特征值问题
-\begin{equation*}
-    \begin{cases}
-        -\Delta e=\lambda e,&x\in\Omega,\\
-        e=0,&x\in\partial\Omega.
-    \end{cases}
-\end{equation*}
-
-\begin{theorem}[Dirichlet Laplacian的谱分解]
-    存在$L^2(\Omega)$的一组Hilbert基$(e_n)_{n\ge1}$
-    以及实数列$(\lambda_n)_{n\ge1}$，使得
-    \begin{equation*}
-        0<\lambda_1\le\lambda_2\le\cdots,
-        \qquad \lambda_n\longrightarrow\infty,
-    \end{equation*}
-    并且
-    \begin{equation*}
-        e_n\in H_0^1(\Omega)\cap C^\infty(\Omega),
-        \qquad -\Delta e_n=\lambda_ne_n
-    \end{equation*}
-    在弱意义下成立.
-\end{theorem}
-
-\begin{proof}[证明思路]
-    对$f\in L^2(\Omega)$，令$Tf=u$，其中$u\in H_0^1(\Omega)$是
-    \begin{equation*}
-        \int_\Omega\nabla u\cdot\nabla\varphi
-        =\int_\Omega f\varphi,
-        \qquad\forall\varphi\in H_0^1(\Omega)
-    \end{equation*}
-    的唯一解.
-    Poincare不等式保证$T$有定义且有界.
-    由于$H_0^1(\Omega)\hookrightarrow L^2(\Omega)$紧嵌入，
-    $T:L^2\to L^2$是紧算子；
-    由双线性形式的对称性，$T$还是自伴正算子.
-
-    对紧自伴算子应用谱定理，
-    得到特征值$\mu_n>0$且$\mu_n\to0$，
-    以及$L^2$的标准正交特征函数基$e_n$.
-    令$\lambda_n=1/\mu_n$，便得到
-    $-\Delta e_n=\lambda_ne_n$.
-    最后反复使用内部正则性得到$e_n\in C^\infty(\Omega)$.
-\end{proof}
-
-若$u\in L^2(\Omega)$，则可展开为
-\begin{equation*}
-    u=\sum_{n=1}^\infty (u,e_n)_{L^2}e_n
-    \quad\text{于 }L^2(\Omega).
-\end{equation*}
-若$u\in H_0^1(\Omega)$，则还有能量恒等式
-\begin{equation*}
-    \int_\Omega|\nabla u|^2
-    =\sum_{n=1}^\infty\lambda_n|(u,e_n)_{L^2}|^2.
-\end{equation*}
-因此$(e_n/\sqrt{\lambda_n})$是
-$H_0^1(\Omega)$在内积
-$\int_\Omega\nabla u\cdot\nabla v$下的一组Hilbert基.
-
-\begin{example}[矩形区域]
-    对$\Omega=(0,\pi)^N$，特征函数可以显式写成
-    \begin{equation*}
-        e_k(x)=C_k\prod_{j=1}^N\sin(k_jx_j),
-        \qquad k=(k_1,\ldots,k_N)\in\mathbb{N}^N,
-    \end{equation*}
-    相应特征值为
-    \begin{equation*}
-        \lambda_k=k_1^2+\cdots+k_N^2.
-    \end{equation*}
-    这就是多维Fourier正弦级数.
-\end{example}
