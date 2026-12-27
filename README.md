@@ -19,7 +19,7 @@ Haim Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equat
 面板可以直接显示并跳转到完整文档结构。使用 XeLaTeX 构建主文件：
 
 ```bash
-latexmk -xelatex Brezis_notes.tex
+latexmk -xelatex FA_PDE_notes.tex
 ```
 
 最近更新：第 6 章已完成。该章系统整理了多维 Sobolev 空间及其嵌入、
